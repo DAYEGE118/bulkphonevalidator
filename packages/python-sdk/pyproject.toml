@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bulkphonevalidator"
+version = "1.0.0"
+description = "Official zero-dependency Python SDK for BulkPhoneValidator Telecom Hygiene & VoIP Risk API"
+readme = "../../README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+urls = { Homepage = "https://bulkphonevalidator.com/", Documentation = "https://bulkphonevalidator.com/api-docs" }
