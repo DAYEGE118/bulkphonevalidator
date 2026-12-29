@@ -5,7 +5,19 @@ Official zero-dependency **Node.js SDK**, **Python SDK**, and **Model Context Pr
 - **Website & Free Browser Validator:** https://bulkphonevalidator.com/
 - **API Reference:** https://bulkphonevalidator.com/api-docs
 - **OpenAPI 3.1 Spec:** https://api.bulkphonevalidator.com/openapi.json
+- **Glama MCP Directory:** https://glama.ai/mcp/servers/DAYEGE118/bulkphonevalidator
 - **Dedicated Free Lookup Tools:** [Phone Carrier Lookup](https://bulkphonevalidator.com/phone-carrier-lookup) · [Cell or Landline](https://bulkphonevalidator.com/cell-or-landline) · [VoIP Checker](https://bulkphonevalidator.com/voip-number-checker) · [TextNow Lookup](https://bulkphonevalidator.com/textnow-number-lookup)
+
+## Glama MCP Listing
+
+<a href="https://glama.ai/mcp/servers/DAYEGE118/bulkphonevalidator">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/DAYEGE118/bulkphonevalidator/badge" alt="BulkPhoneValidator MCP server" />
+</a>
+
+Visit the [BulkPhoneValidator MCP listing on Glama](https://glama.ai/mcp/servers/DAYEGE118/bulkphonevalidator) to:
+
+- Browse the server's exposed tools and check its quality score
+- Test the server online before installing using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Why BulkPhoneValidator?
 
