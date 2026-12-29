@@ -5,6 +5,7 @@ Official zero-dependency **Node.js SDK**, **Python SDK**, and **Model Context Pr
 - **Website & Free Browser Validator:** https://bulkphonevalidator.com/
 - **API Reference:** https://bulkphonevalidator.com/api-docs
 - **OpenAPI 3.1 Spec:** https://api.bulkphonevalidator.com/openapi.json
+- **Official Zapier Integration (Instant Connect):** https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
 - **Glama MCP Directory:** https://glama.ai/mcp/servers/DAYEGE118/bulkphonevalidator
 - **Dedicated Free Lookup Tools:** [Phone Carrier Lookup](https://bulkphonevalidator.com/phone-carrier-lookup) · [Cell or Landline](https://bulkphonevalidator.com/cell-or-landline) · [VoIP Checker](https://bulkphonevalidator.com/voip-number-checker) · [TextNow Lookup](https://bulkphonevalidator.com/textnow-number-lookup)
 
@@ -18,6 +19,17 @@ Visit the [BulkPhoneValidator MCP listing on Glama](https://glama.ai/mcp/servers
 
 - Browse the server's exposed tools and check its quality score
 - Test the server online before installing using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+## Official Zapier Integration (No-Code)
+
+Connect BulkPhoneValidator to **HubSpot, Google Sheets, Typeform, GoHighLevel, Twilio**, and 7,000+ apps without writing glue code using our verified Zapier app:
+
+- **Accept Official Zapier Invite:** https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
+- **Included Actions:**
+  - `Validate Phone Number` (`POST /v1/lookups`) — returns E.164 format, line type (`mobile` / `landline` / `voip`), live LRN carrier & porting status, 0–100 disposable VoIP risk score, and US state TCPA quiet hours.
+  - `Validate Phone Numbers in Bulk` (`POST /v1/lookups/batch`) — validates up to 1,000 numbers in one step with automatic deduplication.
+  - `Check Account Balance` (`GET /v1/account`) — monitors remaining free checks and prepaid balance.
+- **Quick Setup:** Sign in at https://bulkphonevalidator.com/account (includes 100 free checks), copy your `bpv_live_` or `bpv_test_` API key, and connect directly in the Zapier Editor.
 
 ## Why BulkPhoneValidator?
 
