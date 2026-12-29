@@ -1,0 +1,23 @@
+{
+  "name": "@bulkphonevalidator/mcp-server",
+  "version": "1.0.0",
+  "description": "Official zero-dependency Model Context Protocol (MCP) server for BulkPhoneValidator",
+  "type": "module",
+  "bin": {
+    "bulkphonevalidator-mcp": "./index.js"
+  },
+  "main": "./index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://bulkphonevalidator.com/api-docs",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "phone-validator",
+    "carrier-lookup",
+    "voip-checker",
+    "textnow-lookup"
+  ]
+}
