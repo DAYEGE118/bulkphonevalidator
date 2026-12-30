@@ -1,24 +1,38 @@
 {
-  "name": "@bulkphonevalidator/sdk",
-  "version": "1.0.0",
-  "description": "Official zero-dependency Node.js SDK for BulkPhoneValidator Telecom Hygiene & VoIP Risk API",
+  "name": "bulkphonevalidator",
+  "version": "1.1.0",
+  "description": "Official zero-dependency Node.js SDK for BulkPhoneValidator Telecom Hygiene, Live NPAC LRN Carrier Porting & VoIP Risk API",
   "type": "module",
   "main": "index.js",
   "exports": {
     ".": "./index.js"
   },
+  "files": [
+    "index.js",
+    "README.md"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DAYEGE118/bulkphonevalidator.git",
+    "directory": "packages/node-sdk"
+  },
   "homepage": "https://bulkphonevalidator.com/api-docs",
+  "bugs": {
+    "url": "https://github.com/DAYEGE118/bulkphonevalidator/issues"
+  },
   "license": "MIT",
   "keywords": [
     "phone-validation",
+    "bulk-phone-validator",
     "carrier-lookup",
     "voip-detection",
     "textnow-lookup",
     "cell-or-landline",
     "e164",
-    "lrn"
+    "lrn",
+    "10dlc"
   ]
 }

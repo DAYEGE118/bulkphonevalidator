@@ -1,12 +1,19 @@
 const DEFAULT_BASE_URL = 'https://api.bulkphonevalidator.com';
+const SDK_VERSION = '1.1.0';
 
 export class BulkPhoneValidatorError extends Error {
-  constructor(message, { status = 0, code = 'request_failed', body = null } = {}) {
+  constructor(message, { status = 0, code = 'request_failed', body = null, headers = {} } = {}) {
     super(message);
     this.name = 'BulkPhoneValidatorError';
     this.status = status;
     this.code = code;
     this.body = body;
+    this.sandboxKeyEndpoint = (body && body.sandbox_key_endpoint) || null;
+    this.signup100FreeUrl = (body && body.signup_100_free_url) || null;
+    this.topupUrl = (body && body.topup_url) || null;
+    this.retryAfterSeconds =
+      (body && body.retry_after_seconds != null ? Number(body.retry_after_seconds) : null) ??
+      (headers['retry-after'] ? Number(headers['retry-after']) : null);
   }
 }
 
@@ -15,17 +22,31 @@ export class BulkPhoneValidatorClient {
     this.apiKey = apiKey || process.env.BPV_API_KEY || '';
     this.baseUrl = String(baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
     this.timeoutMs = Number(timeoutMs || 15000);
+    this.lastRateMeta = null;
+  }
+
+  setApiKey(nextKey) {
+    this.apiKey = String(nextKey || '').trim();
   }
 
   async _request(method, endpoint, { body = null, requireAuth = true, idempotencyKey = null } = {}) {
     if (requireAuth && !this.apiKey) {
       throw new BulkPhoneValidatorError(
-        'Missing API key. Pass { apiKey } or set the BPV_API_KEY environment variable.',
-        { code: 'missing_api_key' }
+        'Missing API key. Pass { apiKey }, set BPV_API_KEY, or call client.provisionSandboxKey(email) for an instant $0 bpv_test_ key.',
+        {
+          code: 'missing_api_key',
+          body: {
+            sandbox_key_endpoint: `${this.baseUrl}/v1/auth/sandbox-key`,
+            signup_100_free_url: 'https://bulkphonevalidator.com/account?tab=signup'
+          }
+        }
       );
     }
 
-    const headers = { Accept: 'application/json' };
+    const headers = {
+      Accept: 'application/json',
+      'X-BPV-Client': `bulkphonevalidator-node-sdk/${SDK_VERSION}`
+    };
     if (requireAuth) headers.Authorization = `Bearer ${this.apiKey}`;
     if (body !== null) headers['Content-Type'] = 'application/json';
     if (idempotencyKey) headers['Idempotency-Key'] = String(idempotencyKey);
@@ -40,6 +61,16 @@ export class BulkPhoneValidatorClient {
         body: body !== null ? JSON.stringify(body) : undefined,
         signal: controller.signal
       });
+
+      const hdrMeta = {
+        creditsRemaining: res.headers.get('x-credits-remaining') !== null ? Number(res.headers.get('x-credits-remaining')) : null,
+        keyMode: res.headers.get('x-key-mode') || null,
+        rateLimit: res.headers.get('x-ratelimit-limit') !== null ? Number(res.headers.get('x-ratelimit-limit')) : null,
+        rateLimitRemaining: res.headers.get('x-ratelimit-remaining') !== null ? Number(res.headers.get('x-ratelimit-remaining')) : null,
+        retryAfter: res.headers.get('retry-after') || null
+      };
+      this.lastRateMeta = hdrMeta;
+
       const text = await res.text();
       let data = null;
       try {
@@ -52,7 +83,8 @@ export class BulkPhoneValidatorClient {
         throw new BulkPhoneValidatorError(msg, {
           status: res.status,
           code: (data && data.error) || `http_${res.status}`,
-          body: data
+          body: data,
+          headers: { 'retry-after': hdrMeta.retryAfter }
         });
       }
       return data;
@@ -94,11 +126,19 @@ export class BulkPhoneValidatorClient {
     return this._request('GET', '/v1/account');
   }
 
-  async provisionSandboxKey(email) {
-    return this._request('POST', '/v1/auth/sandbox-key', {
-      body: { email: String(email || '').trim() },
+  async provisionSandboxKey(email, { activate = true } = {}) {
+    const data = await this._request('POST', '/v1/auth/sandbox-key', {
+      body: { email: String(email || '').trim(), client: 'node-sdk' },
       requireAuth: false
     });
+    if (activate && data && data.api_key) {
+      this.setApiKey(data.api_key);
+    }
+    return data;
+  }
+
+  async discover() {
+    return this._request('GET', '/', { requireAuth: false });
   }
 
   async health() {

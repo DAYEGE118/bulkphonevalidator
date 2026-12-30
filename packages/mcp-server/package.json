@@ -1,23 +1,39 @@
 {
-  "name": "@bulkphonevalidator/mcp-server",
-  "version": "1.0.0",
-  "description": "Official zero-dependency Model Context Protocol (MCP) server for BulkPhoneValidator",
+  "name": "bulkphonevalidator-mcp",
+  "version": "1.1.0",
+  "description": "Official zero-dependency Model Context Protocol (MCP) server for BulkPhoneValidator — real-time phone validation, LRN carrier lookup, 0-100 disposable VoIP/TextNow risk scoring, batch scrubbing & instant $0 sandbox key provisioning",
   "type": "module",
   "bin": {
     "bulkphonevalidator-mcp": "./index.js"
   },
   "main": "./index.js",
+  "files": [
+    "index.js",
+    "README.md"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DAYEGE118/bulkphonevalidator.git",
+    "directory": "packages/mcp-server"
+  },
   "homepage": "https://bulkphonevalidator.com/api-docs",
+  "bugs": {
+    "url": "https://github.com/DAYEGE118/bulkphonevalidator/issues"
+  },
   "license": "MIT",
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "phone-validator",
+    "bulk-phone-validator",
     "carrier-lookup",
     "voip-checker",
-    "textnow-lookup"
+    "textnow-lookup",
+    "lrn",
+    "10dlc"
   ]
 }
