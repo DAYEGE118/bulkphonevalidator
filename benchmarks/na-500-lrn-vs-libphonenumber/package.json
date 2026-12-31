@@ -1,0 +1,14 @@
+{
+  "name": "bpv-na-500-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible North American phone validation benchmark: libphonenumber-js/max vs. Static NANPA/CNAC Original Block Table vs. Live NPAC LRN Routing",
+  "scripts": {
+    "bench": "node run-benchmark.mjs",
+    "verify-csv": "node verify-published-csv.mjs"
+  },
+  "dependencies": {
+    "libphonenumber-js": "^1.11.18"
+  }
+}

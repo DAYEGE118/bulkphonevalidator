@@ -1,0 +1,239 @@
+{
+  "benchmark_date_utc": "2026-12-31T16:17:47.257Z",
+  "seed": "bpv-na-500-benchmark-2026-12-31-v1",
+  "total_numbers": 500,
+  "libphonenumber_js_version": "1.11.18",
+  "api_version": "1.5.8",
+  "live_npac_lrn_fresh_dips": 409,
+  "live_geo_total": 410,
+  "live_geo_explicit_line_type_resolved": 408,
+  "overall": {
+    "lp_valid_count": 487,
+    "lp_ambiguous_fixed_or_mobile": 455,
+    "lp_mobile_or_landline_distinguished_in_na": 0,
+    "lp_voip_detected": 0,
+    "lp_false_positives_on_vacant_and_555": 50,
+    "lp_failed_on_messy_crm_formats": 4,
+    "static_valid_count": 439,
+    "live_valid_count": 439,
+    "live_mobile_count": 197,
+    "live_landline_count": 92,
+    "live_voip_count": 134,
+    "live_disposable_voip_count": 120,
+    "live_toll_free_count": 15,
+    "live_invalid_count": 61,
+    "live_lrn_ported_count": 210,
+    "live_lrn_ported_pct": 51.22,
+    "carrier_changed_vs_static_count": 180,
+    "carrier_changed_vs_static_pct": 43.9,
+    "line_type_changed_vs_static_count": 105,
+    "line_type_changed_vs_static_pct": 25.61,
+    "line_type_flips": {
+      "mobile->voip": 16,
+      "mobile->landline": 4,
+      "landline->voip": 26,
+      "landline->mobile": 26,
+      "voip->mobile": 20,
+      "voip->landline": 12,
+      "voip->fixed line or mobile": 1
+    },
+    "sms_actions": {
+      "SEND_SMS": 197,
+      "VOICE_ONLY": 108,
+      "BLOCK_VOIP": 134,
+      "DROP_INVALID": 61
+    },
+    "live_other_valid_count": 1
+  },
+  "sub_cohorts": {
+    "vacant_nanpa_exchange": {
+      "total": 30,
+      "lp_false_positive": 30,
+      "live_caught_invalid": 30
+    },
+    "fictional_555_trap": {
+      "total": 20,
+      "lp_false_positive": 20,
+      "live_caught_invalid": 20
+    },
+    "messy_crm_format": {
+      "total": 10,
+      "lp_parsed_valid": 6,
+      "live_repaired_valid": 10
+    },
+    "toll_free": {
+      "total": 15,
+      "lp_detected": 15,
+      "live_detected": 15
+    },
+    "non_geo_5xx_voip": {
+      "total": 15,
+      "lp_type_personal": 15,
+      "live_flagged_voip": 15
+    },
+    "malformed_or_premium": {
+      "total": 10,
+      "lp_rejected": 8,
+      "live_rejected": 10
+    }
+  },
+  "by_cohort": {
+    "us_wireless_block": {
+      "total": 140,
+      "lp_valid": 139,
+      "lp_fixed_or_mobile": 139,
+      "static_valid": 139,
+      "live_valid": 139,
+      "live_mobile": 121,
+      "live_landline": 3,
+      "live_voip": 15,
+      "live_toll_free": 0,
+      "live_other_valid": 0,
+      "live_invalid": 1,
+      "live_disposable_voip": 12,
+      "lrn_ported": 65,
+      "carrier_changed": 55,
+      "line_type_changed": 18,
+      "flips": {
+        "mobile->voip": 15,
+        "mobile->landline": 3
+      }
+    },
+    "us_landline_block": {
+      "total": 110,
+      "lp_valid": 110,
+      "lp_fixed_or_mobile": 110,
+      "static_valid": 110,
+      "live_valid": 110,
+      "live_mobile": 26,
+      "live_landline": 59,
+      "live_voip": 25,
+      "live_toll_free": 0,
+      "live_other_valid": 0,
+      "live_invalid": 0,
+      "live_disposable_voip": 24,
+      "lrn_ported": 59,
+      "carrier_changed": 56,
+      "line_type_changed": 51,
+      "flips": {
+        "landline->voip": 25,
+        "landline->mobile": 26
+      }
+    },
+    "us_voip_block": {
+      "total": 100,
+      "lp_valid": 100,
+      "lp_fixed_or_mobile": 100,
+      "static_valid": 100,
+      "live_valid": 100,
+      "live_mobile": 18,
+      "live_landline": 12,
+      "live_voip": 69,
+      "live_toll_free": 0,
+      "live_other_valid": 1,
+      "live_invalid": 0,
+      "live_disposable_voip": 62,
+      "lrn_ported": 80,
+      "carrier_changed": 64,
+      "line_type_changed": 31,
+      "flips": {
+        "voip->mobile": 18,
+        "voip->landline": 12,
+        "voip->fixed line or mobile": 1
+      }
+    },
+    "ca_nanpa_block": {
+      "total": 50,
+      "lp_valid": 50,
+      "lp_fixed_or_mobile": 50,
+      "static_valid": 50,
+      "live_valid": 50,
+      "live_mobile": 27,
+      "live_landline": 15,
+      "live_voip": 8,
+      "live_toll_free": 0,
+      "live_other_valid": 0,
+      "live_invalid": 0,
+      "live_disposable_voip": 6,
+      "lrn_ported": 0,
+      "carrier_changed": 0,
+      "line_type_changed": 2,
+      "flips": {
+        "voip->mobile": 2
+      }
+    },
+    "unassigned_and_555_traps": {
+      "total": 50,
+      "lp_valid": 50,
+      "lp_fixed_or_mobile": 50,
+      "static_valid": 0,
+      "live_valid": 0,
+      "live_mobile": 0,
+      "live_landline": 0,
+      "live_voip": 0,
+      "live_toll_free": 0,
+      "live_other_valid": 0,
+      "live_invalid": 50,
+      "live_disposable_voip": 0,
+      "lrn_ported": 0,
+      "carrier_changed": 0,
+      "line_type_changed": 0,
+      "flips": {}
+    },
+    "special_and_malformed": {
+      "total": 50,
+      "lp_valid": 38,
+      "lp_fixed_or_mobile": 6,
+      "static_valid": 40,
+      "live_valid": 40,
+      "live_mobile": 5,
+      "live_landline": 3,
+      "live_voip": 17,
+      "live_toll_free": 15,
+      "live_other_valid": 0,
+      "live_invalid": 10,
+      "live_disposable_voip": 16,
+      "lrn_ported": 6,
+      "carrier_changed": 5,
+      "line_type_changed": 3,
+      "flips": {
+        "mobile->voip": 1,
+        "mobile->landline": 1,
+        "landline->voip": 1
+      }
+    }
+  },
+  "latency_us_east_https_ms": {
+    "cold_live_npac_lrn_p50": 62.4,
+    "cold_live_npac_lrn_p90": 87.8,
+    "cold_live_npac_lrn_p95": 92.8,
+    "cold_live_npac_lrn_p99": 167.8,
+    "cold_live_npac_lrn_mean": 69.4,
+    "warm_500_sync_batch_total_ms": 1022.3,
+    "warm_500_sync_batch_status": 200,
+    "warm_500_sync_batch_count": 500
+  },
+  "canonical_example_415_858_6273": {
+    "input": "+14158586273",
+    "libphonenumber_js": {
+      "valid": true,
+      "type": "FIXED_LINE_OR_MOBILE"
+    },
+    "static_nanpa_block": {
+      "valid": true,
+      "line_type": "mobile",
+      "carrier": "AT&T Mobility",
+      "ported": false,
+      "risk_score": 5
+    },
+    "live_npac_lrn": {
+      "valid": true,
+      "line_type": "voip",
+      "carrier": "Twilio Virtual VoIP",
+      "ported": true,
+      "is_disposable_voip": true,
+      "risk_score": 75,
+      "lookup_source": "live_npac_lrn"
+    }
+  }
+}

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" role="img" aria-labelledby="bpv-bench-title bpv-bench-desc">
+  <title id="bpv-bench-title">North American 500-Number Benchmark: libphonenumber-js vs. Static NANPA vs. Live NPAC LRN</title>
+  <desc id="bpv-bench-desc">Empirical comparison across 500 stratified US and Canada phone numbers showing 51.22% NPAC LRN porting, 43.90% carrier divergence, 25.61% line-type flips, 100% vacant and 555 trap rejection, and 62.4ms median live lookup latency.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="cobaltBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="710" rx="16" fill="url(#bgGrad)"/>
+
+  <!-- Header -->
+  <rect x="40" y="26" width="388" height="26" rx="13" fill="#dbeafe"/>
+  <text x="54" y="43" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#1e40af">EMPIRICAL BENCHMARK · N = 500 NORTH AMERICAN (+1) NUMBERS</text>
+
+  <text x="40" y="84" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="28" font-weight="800" fill="#0f172a">libphonenumber-js vs. Static NANPA vs. Live NPAC LRN</text>
+  <text x="40" y="109" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" fill="#475569">Stratified across 20 US states &amp; 7 Canadian provinces · Measured Dec 31, 2026 (UTC) · US-East HTTPS p50 = 62.4 ms · Redacted Open CSV</text>
+
+  <!-- KPI Row (y=128..224) -->
+  <!-- KPI 1 -->
+  <rect x="40" y="128" width="265" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="40" y="128" width="265" height="4" rx="2" fill="#dc2626"/>
+  <text x="58" y="167" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="32" font-weight="800" fill="#dc2626">0%</text>
+  <text x="58" y="190" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">libphonenumber NA Line Split</text>
+  <text x="58" y="209" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#64748b">455/500 ambiguous FIXED_LINE_OR_MOBILE</text>
+
+  <!-- KPI 2 -->
+  <rect x="325" y="128" width="265" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="325" y="128" width="265" height="4" rx="2" fill="#1d4ed8"/>
+  <text x="343" y="167" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="32" font-weight="800" fill="#1d4ed8">51.22%</text>
+  <text x="343" y="190" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Live NPAC LRN Ported / Pooled</text>
+  <text x="343" y="209" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#64748b">210 of 410 geo +1 numbers · 43.90% carrier drift</text>
+
+  <!-- KPI 3 -->
+  <rect x="610" y="128" width="265" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="610" y="128" width="265" height="4" rx="2" fill="#d97706"/>
+  <text x="628" y="167" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="32" font-weight="800" fill="#d97706">25.61%</text>
+  <text x="628" y="190" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Line-Type Flips vs. Static Table</text>
+  <text x="628" y="209" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#64748b">105 of 410 flipped (mobile / landline / VoIP)</text>
+
+  <!-- KPI 4 -->
+  <rect x="895" y="128" width="265" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="895" y="128" width="265" height="4" rx="2" fill="#059669"/>
+  <text x="913" y="167" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="32" font-weight="800" fill="#059669">100%</text>
+  <text x="913" y="190" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Vacant &amp; 555 Traps Rejected</text>
+  <text x="913" y="209" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#64748b">50/50 caught live vs. 50/50 false positives</text>
+
+  <!-- Left Panel: Detection Comparison -->
+  <rect x="40" y="244" width="550" height="414" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="64" y="278" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="800" fill="#0f172a">1. Detection Accuracy: Static Rules vs. Live NPAC LRN</text>
+
+  <!-- Legend Left -->
+  <rect x="64" y="291" width="12" height="12" rx="3" fill="#94a3b8"/>
+  <text x="82" y="301" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#475569">libphonenumber-js/max (v1.11.18)</text>
+  <rect x="285" y="291" width="12" height="12" rx="3" fill="#f59e0b"/>
+  <text x="303" y="301" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#475569">Static NANPA</text>
+  <rect x="396" y="291" width="12" height="12" rx="3" fill="#1d4ed8"/>
+  <text x="414" y="301" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Live NPAC LRN API</text>
+
+  <!-- Row 1: Explicit Line Type (410 geo) -->
+  <text x="64" y="335" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">Explicit Mobile / Landline / VoIP Split (410 geo)</text>
+  <rect x="64" y="343" width="410" height="12" rx="6" fill="#f1f5f9"/>
+  <rect x="64" y="343" width="4" height="12" rx="2" fill="#94a3b8"/>
+  <text x="484" y="353" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#64748b">0.0%</text>
+  <rect x="64" y="359" width="410" height="14" rx="7" fill="#f1f5f9"/>
+  <rect x="64" y="359" width="408" height="14" rx="7" fill="url(#cobaltBar)"/>
+  <text x="484" y="370" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">99.5%</text>
+
+  <!-- Row 2: Disposable VoIP Caught -->
+  <text x="64" y="402" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">Disposable VoIP / Burner Flagged (120 real VoIP)</text>
+  <rect x="64" y="410" width="410" height="12" rx="6" fill="#f1f5f9"/>
+  <rect x="64" y="410" width="4" height="12" rx="2" fill="#94a3b8"/>
+  <text x="484" y="420" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#64748b">0.0%</text>
+  <rect x="64" y="426" width="410" height="14" rx="7" fill="#f1f5f9"/>
+  <rect x="64" y="426" width="410" height="14" rx="7" fill="url(#cobaltBar)"/>
+  <text x="484" y="437" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">100%</text>
+
+  <!-- Row 3: Vacant & 555 Traps -->
+  <text x="64" y="469" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">Vacant NANPA &amp; Fake 555-01xx Rejected (50 traps)</text>
+  <rect x="64" y="477" width="410" height="12" rx="6" fill="#f1f5f9"/>
+  <rect x="64" y="477" width="4" height="12" rx="2" fill="#94a3b8"/>
+  <text x="484" y="487" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#64748b">0.0%</text>
+  <rect x="64" y="493" width="410" height="14" rx="7" fill="#f1f5f9"/>
+  <rect x="64" y="493" width="410" height="14" rx="7" fill="url(#cobaltBar)"/>
+  <text x="484" y="504" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">100%</text>
+
+  <!-- Row 4: Messy CRM / Excel Repair -->
+  <text x="64" y="536" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">Messy CRM &amp; Excel 1.41E+10 Repaired (10 rows)</text>
+  <rect x="64" y="544" width="410" height="12" rx="6" fill="#f1f5f9"/>
+  <rect x="64" y="544" width="246" height="12" rx="6" fill="#94a3b8"/>
+  <text x="484" y="554" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#64748b">60.0%</text>
+  <rect x="64" y="560" width="410" height="14" rx="7" fill="#f1f5f9"/>
+  <rect x="64" y="560" width="410" height="14" rx="7" fill="url(#cobaltBar)"/>
+  <text x="484" y="571" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">100%</text>
+
+  <!-- Row 5: Current Carrier Match (Static NANPA vs Live LRN) -->
+  <text x="64" y="603" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">Current Carrier Accuracy vs. Live NPAC (410 geo)</text>
+  <rect x="64" y="611" width="410" height="12" rx="6" fill="#f1f5f9"/>
+  <rect x="64" y="611" width="230" height="12" rx="6" fill="#f59e0b"/>
+  <text x="484" y="621" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#b45309">56.1%</text>
+  <rect x="64" y="627" width="410" height="14" rx="7" fill="#f1f5f9"/>
+  <rect x="64" y="627" width="410" height="14" rx="7" fill="url(#cobaltBar)"/>
+  <text x="484" y="638" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">100%</text>
+
+  <!-- Right Panel: Line-Type Flips Breakdown -->
+  <rect x="610" y="244" width="550" height="414" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="634" y="278" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="800" fill="#0f172a">2. Static Table Drift: 105 Line-Type Flips (25.61%)</text>
+  <text x="634" y="299" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#475569">Original NANPA block line type -&gt; Live NPAC LRN line type across 410 geo numbers</text>
+
+  <!-- Flip 1: Landline -> Mobile (26) -->
+  <text x="634" y="337" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Landline -&gt; Mobile</text>
+  <text x="980" y="337" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#059669" font-weight="600" text-anchor="end">Missed reachable SMS leads</text>
+  <rect x="634" y="346" width="440" height="18" rx="6" fill="#f1f5f9"/>
+  <rect x="634" y="346" width="440" height="18" rx="6" fill="#059669"/>
+  <text x="1086" y="360" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="800" fill="#0f172a">26</text>
+
+  <!-- Flip 2: Landline -> VoIP (26) -->
+  <text x="634" y="391" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Landline -&gt; VoIP</text>
+  <text x="980" y="391" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#b45309" font-weight="600" text-anchor="end">Migrated to virtual / cloud VoIP</text>
+  <rect x="634" y="400" width="440" height="18" rx="6" fill="#f1f5f9"/>
+  <rect x="634" y="400" width="440" height="18" rx="6" fill="#d97706"/>
+  <text x="1086" y="414" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="800" fill="#0f172a">26</text>
+
+  <!-- Flip 3: VoIP -> Mobile (20) -->
+  <text x="634" y="445" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">VoIP -&gt; Mobile</text>
+  <text x="980" y="445" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#1d4ed8" font-weight="600" text-anchor="end">False-positive fraud blocks</text>
+  <rect x="634" y="454" width="440" height="18" rx="6" fill="#f1f5f9"/>
+  <rect x="634" y="454" width="338" height="18" rx="6" fill="#2563eb"/>
+  <text x="1086" y="468" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="800" fill="#0f172a">20</text>
+
+  <!-- Flip 4: Mobile -> VoIP (16) -->
+  <text x="634" y="499" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Mobile -&gt; VoIP</text>
+  <text x="980" y="499" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#dc2626" font-weight="600" text-anchor="end">Burner VoIP bypassing static gates</text>
+  <rect x="634" y="508" width="440" height="18" rx="6" fill="#f1f5f9"/>
+  <rect x="634" y="508" width="271" height="18" rx="6" fill="#dc2626"/>
+  <text x="1086" y="522" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="800" fill="#0f172a">16</text>
+
+  <!-- Flip 5: VoIP -> Landline (12) -->
+  <text x="634" y="553" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">VoIP -&gt; Landline</text>
+  <text x="980" y="553" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#475569" font-weight="600" text-anchor="end">Ported to wireline / office desk</text>
+  <rect x="634" y="562" width="440" height="18" rx="6" fill="#f1f5f9"/>
+  <rect x="634" y="562" width="203" height="18" rx="6" fill="#64748b"/>
+  <text x="1086" y="576" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="800" fill="#0f172a">12</text>
+
+  <!-- Flip 6: Mobile -> Landline (4) -->
+  <text x="634" y="607" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Mobile -&gt; Landline</text>
+  <text x="980" y="607" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#991b1b" font-weight="600" text-anchor="end">Failed SMS (Twilio Error 30006)</text>
+  <rect x="634" y="616" width="440" height="18" rx="6" fill="#f1f5f9"/>
+  <rect x="634" y="616" width="68" height="18" rx="6" fill="#991b1b"/>
+  <text x="1086" y="630" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="800" fill="#0f172a">4</text>
+
+  <text x="634" y="650" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#64748b">+1 unmapped VoIP exchange (fixed line or mobile) · Sum = 105 flips across 410 geo numbers</text>
+
+  <!-- Footer -->
+  <text x="40" y="688" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#64748b">BulkPhoneValidator Open Benchmark · github.com/DAYEGE118/bulkphonevalidator · Cold live_npac_lrn: p50 62.4ms, p95 92.8ms · 500-row warm batch: 1.02s</text>
+</svg>
