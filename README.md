@@ -8,7 +8,7 @@ Official zero-dependency **1-Line Terminal CSV Scrubber CLI** (`npx -y bulkphone
 - **Official MCP Registry (`active`) & Server Card:** `io.github.DAYEGE118/bulkphonevalidator` | https://api.bulkphonevalidator.com/.well-known/mcp.json
 - **API Reference & Instant `$0` Key Sandbox:** https://bulkphonevalidator.com/api-docs
 - **GoHighLevel 10DLC Webhook Guide:** https://bulkphonevalidator.com/integrations/gohighlevel ([Markdown Doc](./docs/integrations/gohighlevel.md))
-- **Google Sheets 1,000-Row Script & Cached Formula Guide:** https://bulkphonevalidator.com/integrations/google-sheets ([Markdown Doc](./docs/integrations/google-sheets.md))
+- **Google Sheets Scrubber Sidebar & 6 `=BPV_*` Formulas (`v1.2.0`):** https://bulkphonevalidator.com/integrations/google-sheets ([Markdown Doc](./docs/integrations/google-sheets.md) · [`packages/google-sheets-addon`](./packages/google-sheets-addon))
 - **Official Zapier 3-Action Guide (`App #254422`):** https://bulkphonevalidator.com/integrations/zapier ([Markdown Doc](./docs/integrations/zapier.md))
 - **n8n Community Node & AI Agent Tool Guide:** https://bulkphonevalidator.com/integrations/n8n ([Markdown Doc](./docs/integrations/n8n.md))
 - **Make.com HTTP & Batch Scenario Guide:** https://bulkphonevalidator.com/integrations/make ([Markdown Doc](./docs/integrations/make.md))
@@ -166,7 +166,7 @@ print(result)
 ## Official Zapier, Google Sheets, n8n, Make, HubSpot, Clay & GoHighLevel Integrations
 
 - **GoHighLevel 10DLC Webhook Guide:** https://bulkphonevalidator.com/integrations/gohighlevel ([`docs/integrations/gohighlevel.md`](./docs/integrations/gohighlevel.md))
-- **Google Sheets 1,000-Row Script & Cached Formula Guide:** https://bulkphonevalidator.com/integrations/google-sheets ([`docs/integrations/google-sheets.md`](./docs/integrations/google-sheets.md))
+- **Google Sheets Scrubber Sidebar & 6 `=BPV_*` Formulas (`v1.2.0`):** https://bulkphonevalidator.com/integrations/google-sheets ([`docs/integrations/google-sheets.md`](./docs/integrations/google-sheets.md) · [`packages/google-sheets-addon`](./packages/google-sheets-addon))
 - **Zapier (`App #254422`):** https://bulkphonevalidator.com/integrations/zapier ([`docs/integrations/zapier.md`](./docs/integrations/zapier.md)) · Invite: https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
 - **n8n Community / Verified Node (`n8n-nodes-bulkphonevalidator`):** https://bulkphonevalidator.com/integrations/n8n ([`docs/integrations/n8n.md`](./docs/integrations/n8n.md))
 - **Make.com HTTP & Batch Scenario Guide:** https://bulkphonevalidator.com/integrations/make ([`docs/integrations/make.md`](./docs/integrations/make.md))

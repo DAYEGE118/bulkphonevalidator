@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BulkPhoneValidator</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --cobalt: #1d4ed8;
+      --cobalt-hover: #1e40af;
+      --cobalt-soft: #eff6ff;
+      --border: #e2e8f0;
+      --muted: #64748b;
+      --text: #0f172a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .hdr {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .hdr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .hdr-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge-live { background: #22c55e; color: #052e16; }
+    .badge-test { background: #fbbf24; color: #451a03; }
+    .badge-none { background: rgba(255,255,255,0.18); color: #e2e8f0; }
+    .hdr-sub {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="password"], input[type="email"], select {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--text);
+      background: #fff;
+      margin-bottom: 8px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 92px;
+      gap: 7px;
+    }
+    .chk {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #334155;
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-weight: 400;
+    }
+    .chk input { margin-top: 2px; }
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--cobalt); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--cobalt-hover); }
+    .btn-dark { background: var(--navy); color: #fff; }
+    .btn-dark:hover:not(:disabled) { background: #1e293b; }
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
+    .btn-sm { padding: 5px 8px; font-size: 11px; width: auto; }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .quote-box {
+      background: var(--cobalt-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 9px;
+      margin: 8px 0;
+      font-size: 11.5px;
+    }
+    .quote-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 0;
+    }
+    .quote-total {
+      border-top: 1px dashed #93c5fd;
+      margin-top: 5px;
+      padding-top: 5px;
+      font-weight: 700;
+      color: #1e3a8a;
+      font-size: 12.5px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .stat-pill {
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+    .p-ok { background: var(--ok-bg); color: var(--ok); }
+    .p-warn { background: var(--warn-bg); color: var(--warn); }
+    .p-err { background: var(--err-bg); color: var(--err); }
+    .p-muted { background: #f1f5f9; color: #334155; }
+    .msg {
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      margin-top: 7px;
+      display: none;
+      word-break: break-word;
+    }
+    .msg.show { display: block; }
+    .msg.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .msg.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+    .msg.err { background: var(--err-bg); color: var(--err); border: 1px solid #fca5a5; }
+    .formula-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .formula-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 11px;
+    }
+    .formula-item:last-child { border-bottom: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.8px;
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    .muted { color: var(--muted); font-size: 11px; }
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      font-size: 11px;
+    }
+    a { color: var(--cobalt); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .divider {
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin: 7px 0;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="hdr-title">BulkPhoneValidator</span>
+      <span id="modeBadge" class="badge badge-none">NOT LINKED</span>
+    </div>
+    <div id="acctSummary" class="hdr-sub">Live NPAC LRN · Carrier · TextNow VoIP ($0.0035/row)</div>
+  </div>
+
+  <!-- 1. Account & API Key Setup -->
+  <div class="card">
+    <div class="card-title">
+      <span>1. Account &amp; API Key</span>
+      <button type="button" id="toggleKeyBtn" class="btn-outline btn-sm hidden" onclick="toggleKeyPanel()">Change Key</button>
+    </div>
+    <div id="connectedBar" class="hidden">
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;">
+        <span>Free checks: <strong id="freeRemTxt">0</strong></span>
+        <span>Wallet: <strong id="walletUsdTxt">$0.00</strong></span>
+      </div>
+      <div class="link-row">
+        <a href="https://bulkphonevalidator.com/account?utm_source=gsheets_addon&utm_medium=sidebar&utm_campaign=sheets_scrubber" target="_blank" rel="noopener">Top Up ($10+) →</a>
+        <a href="#" onclick="refreshState();return false;">Refresh Balance</a>
+      </div>
+    </div>
+
+    <div id="keySetupPanel">
+      <label for="apiKeyInput">Paste API Key (<code>bpv_live_</code> or <code>bpv_test_</code>)</label>
+      <input id="apiKeyInput" type="password" placeholder="bpv_live_... or bpv_test_...">
+      <button type="button" id="saveKeyBtn" class="btn-primary" onclick="saveKey()">Save API Key (Hidden from Viewers)</button>
+
+      <div class="divider">— OR 10-SECOND $0 SANDBOX KEY —</div>
+      <input id="sandboxEmailInput" type="email" placeholder="you@company.com (instant $0 test key)">
+      <button type="button" id="mintBtn" class="btn-outline" onclick="mintSandbox()">Mint Free Sandbox Key &amp; Auto-Link</button>
+
+      <div class="link-row">
+        <a href="https://bulkphonevalidator.com/account?tab=signup&utm_source=gsheets_addon&utm_medium=sidebar&utm_campaign=sheets_scrubber" target="_blank" rel="noopener">Claim 100 Free Live Checks →</a>
+        <a href="https://bulkphonevalidator.com/pricing?utm_source=gsheets_addon&utm_medium=sidebar" target="_blank" rel="noopener">$0.0035 Pricing</a>
+      </div>
+    </div>
+    <div id="keyMsg" class="msg"></div>
+  </div>
+
+  <!-- 2. Batch Scrubber with Exact Pre-Run USD Cost Quote -->
+  <div class="card">
+    <div class="card-title">
+      <span>2. Scrub Sheet Column</span>
+      <button type="button" class="btn-outline btn-sm" onclick="reloadColumns()">Rescan Tab</button>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label for="colSelect">Phone Column</label>
+        <select id="colSelect" onchange="resetQuote()"></select>
+      </div>
+      <div>
+        <label for="countrySelect">Country</label>
+        <select id="countrySelect" onchange="resetQuote()">
+          <option value="US">US (+1)</option>
+          <option value="CA">CA (+1)</option>
+          <option value="GB">GB (+44)</option>
+          <option value="AU">AU (+61)</option>
+          <option value="DE">DE (+49)</option>
+          <option value="FR">FR (+33)</option>
+          <option value="MX">MX (+52)</option>
+          <option value="BR">BR (+55)</option>
+          <option value="IN">IN (+91)</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="chk">
+      <input type="checkbox" id="hasHeaderChk" checked onchange="reloadColumns()">
+      <span>Row 1 is a header row (start at Row 2)</span>
+    </label>
+    <label class="chk">
+      <input type="checkbox" id="colorCodeChk" checked>
+      <span>Color-code SMS verdicts (Green / Amber / Red)</span>
+    </label>
+    <label class="chk">
+      <input type="checkbox" id="cleanTabChk">
+      <span>Also export <code>[Clean Mobiles]</code> tab (drops VoIP, landlines &amp; duplicates)</span>
+    </label>
+
+    <button type="button" id="quoteBtn" class="btn-outline" onclick="previewQuote()">Step 1: Preview Exact USD Cost ($0 Dry-Run)</button>
+
+    <div id="quoteCard" class="quote-box hidden">
+      <div class="quote-line"><span>Non-empty phone rows:</span><strong id="qNonEmpty">0</strong></div>
+      <div class="quote-line"><span>Blank cells skipped ($0):</span><strong id="qBlank">0</strong></div>
+      <div class="quote-line"><span>Local duplicate rows:</span><strong id="qDupes">0</strong></div>
+      <div class="quote-line"><span>Free checks applied:</span><strong id="qFree">0</strong></div>
+      <div class="quote-line quote-total"><span>Estimated Wallet Charge:</span><span id="qUsd">$0.00</span></div>
+    </div>
+
+    <button type="button" id="runBatchBtn" class="btn-primary hidden" style="margin-top:6px;" onclick="runBatch(0)">Step 2: Confirm &amp; Write 7 Telecom Columns</button>
+    <button type="button" id="resumeBtn" class="btn-dark hidden" style="margin-top:6px;" onclick="resumeBatch()">Resume Remaining Rows ($0 Idempotent)</button>
+
+    <div id="batchStats" class="stat-grid hidden">
+      <div class="stat-pill p-ok"><span>SEND_SMS</span><span id="stSend">0</span></div>
+      <div class="stat-pill p-warn"><span>REVIEW_VOIP</span><span id="stVoip">0</span></div>
+      <div class="stat-pill p-muted"><span>SUPPRESS</span><span id="stSupp">0</span></div>
+      <div class="stat-pill p-err"><span>INVALID</span><span id="stInv">0</span></div>
+    </div>
+
+    <div id="batchMsg" class="msg"></div>
+  </div>
+
+  <!-- 3. Custom =BPV_* Formulas & Recalculation Freeze Shield -->
+  <div class="card">
+    <div class="card-title">
+      <span>3. <code>=BPV_*</code> Formulas &amp; $0 Freeze</span>
+    </div>
+    <div class="muted" style="margin-bottom:7px;">
+      Protected by 6h <code>CacheService</code> + 24h <code>Idempotency-Key</code>. Freeze formulas when done so future reloads never re-run API calls:
+    </div>
+
+    <button type="button" id="freezeAllBtn" class="btn-dark" onclick="freezeAllBpv()">Freeze All =BPV_* Formulas on Sheet ($0 Lock)</button>
+    <div class="btn-grid">
+      <button type="button" class="btn-outline" onclick="freezeSelection()">Freeze Selection</button>
+      <button type="button" class="btn-outline" onclick="exportCleanTabNow()">Export Clean Tab</button>
+    </div>
+
+    <div id="freezeMsg" class="msg"></div>
+
+    <ul class="formula-list" style="margin-top:8px;">
+      <li class="formula-item"><code>=BPV_VALIDATE(A2)</code><span class="muted">5-col spill</span></li>
+      <li class="formula-item"><code>=BPV_LINE_TYPE(A2)</code><span class="muted">mobile/voip/landline</span></li>
+      <li class="formula-item"><code>=BPV_CARRIER(A2)</code><span class="muted">live LRN carrier</span></li>
+      <li class="formula-item"><code>=BPV_VOIP_RISK(A2)</code><span class="muted">0–100 burner risk</span></li>
+      <li class="formula-item"><code>=BPV_E164(A2)</code><span class="muted">+14158586273</span></li>
+      <li class="formula-item"><code>=BPV_SMS_SAFE(A2)</code><span class="muted">SEND_SMS verdict</span></li>
+    </ul>
+  </div>
+
+  <div class="muted" style="text-align:center;padding-bottom:6px;">
+    $0 on blank cells, 4xx/5xx errors &amp; 24h retries · 30-day cache<br>
+    <a href="https://bulkphonevalidator.com/integrations/google-sheets" target="_blank" rel="noopener">Docs</a> ·
+    <a href="https://bulkphonevalidator.com/privacy" target="_blank" rel="noopener">Privacy</a> ·
+    <a href="mailto:support@bulkphonevalidator.com">Support</a>
+  </div>
+
+  <script>
+    var lastResumeOffset = 0;
+
+    function showMsg(id, type, text) {
+      var el = document.getElementById(id);
+      if (!text) { el.className = 'msg'; el.textContent = ''; return; }
+      el.className = 'msg show ' + type;
+      el.textContent = text;
+    }
+
+    function toggleKeyPanel() {
+      var p = document.getElementById('keySetupPanel');
+      p.classList.toggle('hidden');
+    }
+
+    function resetQuote() {
+      document.getElementById('quoteCard').classList.add('hidden');
+      document.getElementById('runBatchBtn').classList.add('hidden');
+      document.getElementById('resumeBtn').classList.add('hidden');
+      showMsg('batchMsg', '', '');
+    }
+
+    function renderAccount(acct) {
+      var badge = document.getElementById('modeBadge');
+      var sub = document.getElementById('acctSummary');
+      var bar = document.getElementById('connectedBar');
+      var panel = document.getElementById('keySetupPanel');
+      var toggle = document.getElementById('toggleKeyBtn');
+
+      if (!acct || !acct.connected) {
+        badge.className = 'badge badge-none';
+        badge.textContent = 'NOT LINKED';
+        sub.textContent = 'Paste API key or mint a 10s $0 sandbox key below';
+        bar.classList.add('hidden');
+        panel.classList.remove('hidden');
+        toggle.classList.add('hidden');
+        return;
+      }
+
+      var isTest = acct.mode === 'test';
+      badge.className = 'badge ' + (isTest ? 'badge-test' : 'badge-live');
+      badge.textContent = isTest ? '$0 SANDBOX' : 'LIVE LRN';
+      sub.textContent = acct.email + ' (' + acct.keyPrefix + '…)';
+      document.getElementById('freeRemTxt').textContent = acct.freeChecksRemaining;
+      document.getElementById('walletUsdTxt').textContent = '$' + acct.walletBalanceUsd;
+      bar.classList.remove('hidden');
+      panel.classList.add('hidden');
+      toggle.classList.remove('hidden');
+    }
+
+    function populateColumns(info) {
+      var sel = document.getElementById('colSelect');
+      sel.innerHTML = '';
+      if (!info || !info.columns || !info.columns.length) {
+        var opt = document.createElement('option');
+        opt.value = '1';
+        opt.textContent = 'Col A (Empty Sheet)';
+        sel.appendChild(opt);
+        return;
+      }
+      for (var i = 0; i < info.columns.length; i++) {
+        var c = info.columns[i];
+        var o = document.createElement('option');
+        o.value = String(c.colIndex);
+        o.textContent = c.label + (c.isRecommended ? ' ★' : '');
+        if (c.colIndex === info.recommendedColIndex) o.selected = true;
+        sel.appendChild(o);
+      }
+    }
+
+    function refreshState() {
+      google.script.run
+        .withSuccessHandler(function(state) {
+          renderAccount(state.account);
+          populateColumns(state.sheet);
+        })
+        .withFailureHandler(function(err) {
+          showMsg('keyMsg', 'err', err && err.message ? err.message : String(err));
+        })
+        .bpvGetSidebarInitState(document.getElementById('hasHeaderChk').checked);
+    }
+
+    function reloadColumns() {
+      resetQuote();
+      google.script.run
+        .withSuccessHandler(function(info) { populateColumns(info); })
+        .bpvGetSheetColumnsAndSniff(document.getElementById('hasHeaderChk').checked);
+    }
+
+    function saveKey() {
+      var val = document.getElementById('apiKeyInput').value.trim();
+      if (!val) { showMsg('keyMsg', 'err', 'Paste your bpv_live_ or bpv_test_ API key first.'); return; }
+      document.getElementById('saveKeyBtn').disabled = true;
+      showMsg('keyMsg', 'info', 'Verifying API key against US-East gateway...');
+      google.script.run
+        .withSuccessHandler(function(acct) {
+          document.getElementById('saveKeyBtn').disabled = false;
+          document.getElementById('apiKeyInput').value = '';
+          renderAccount(acct);
+          showMsg('keyMsg', 'ok', 'Connected to ' + acct.email + ' (' + (acct.mode === 'test' ? '$0 Sandbox' : 'Live LRN') + ').');
+        })
+        .withFailureHandler(function(err) {
+          document.getElementById('saveKeyBtn').disabled = false;
+          showMsg('keyMsg', 'err', err && err.message ? err.message : String(err));
+        })
+        .bpvSaveApiKey(val);
+    }
+
+    function mintSandbox() {
+      var email = document.getElementById('sandboxEmailInput').value.trim();
+      if (!email) { showMsg('keyMsg', 'err', 'Enter your permanent work email to mint a $0 sandbox key.'); return; }
+      document.getElementById('mintBtn').disabled = true;
+      showMsg('keyMsg', 'info', 'Minting $0 bpv_test_ sandbox key...');
+      google.script.run
+        .withSuccessHandler(function(acct) {
+          document.getElementById('mintBtn').disabled = false;
+          renderAccount(acct);
+          showMsg('keyMsg', 'ok', 'Minted & linked $0 sandbox key (' + acct.keyPrefix + '…)!');
+        })
+        .withFailureHandler(function(err) {
+          document.getElementById('mintBtn').disabled = false;
+          showMsg('keyMsg', 'err', err && err.message ? err.message : String(err));
+        })
+        .bpvMintSandboxKey(email);
+    }
+
+    function previewQuote() {
+      var opts = {
+        phoneColIndex: Number(document.getElementById('colSelect').value || 1),
+        defaultCountry: document.getElementById('countrySelect').value,
+        hasHeader: document.getElementById('hasHeaderChk').checked
+      };
+      document.getElementById('quoteBtn').disabled = true;
+      showMsg('batchMsg', 'info', 'Scanning column locally (0 lookup credits used)...');
+      google.script.run
+        .withSuccessHandler(function(q) {
+          document.getElementById('quoteBtn').disabled = false;
+          document.getElementById('qNonEmpty').textContent = q.nonEmptyRows;
+          document.getElementById('qBlank').textContent = q.blankRowsSkippedFree;
+          document.getElementById('qDupes').textContent = q.duplicateInputRows;
+          document.getElementById('qFree').textContent = q.freeChecksApplied;
+          document.getElementById('qUsd').textContent = q.mode === 'test' ? '$0.00 (Sandbox)' : '$' + q.estimatedUsd;
+          document.getElementById('quoteCard').classList.remove('hidden');
+
+          if (!q.hasSufficientBalance) {
+            document.getElementById('runBatchBtn').classList.add('hidden');
+            showMsg('batchMsg', 'err', 'Insufficient balance (need $' + q.estimatedUsd + ', wallet has $' + q.walletBalanceUsd + '). Top up from $10 at bulkphonevalidator.com/account.');
+          } else {
+            var btn = document.getElementById('runBatchBtn');
+            btn.textContent = 'Step 2: Validate ' + q.nonEmptyRows + ' Rows (' + (q.mode === 'test' ? '$0 Sandbox' : 'Est. $' + q.estimatedUsd) + ')';
+            btn.classList.remove('hidden');
+            showMsg('batchMsg', 'ok', 'Ready: ' + q.blankRowsSkippedFree + ' blank rows skipped at $0. Click Step 2 to run.');
+          }
+        })
+        .withFailureHandler(function(err) {
+          document.getElementById('quoteBtn').disabled = false;
+          showMsg('batchMsg', 'err', err && err.message ? err.message : String(err));
+        })
+        .bpvPreviewSheetQuote(opts);
+    }
+
+    function runBatch(startOffset) {
+      var opts = {
+        phoneColIndex: Number(document.getElementById('colSelect').value || 1),
+        defaultCountry: document.getElementById('countrySelect').value,
+        hasHeader: document.getElementById('hasHeaderChk').checked,
+        autoColorCode: document.getElementById('colorCodeChk').checked,
+        exportCleanTab: document.getElementById('cleanTabChk').checked,
+        startOffset: startOffset || 0
+      };
+      document.getElementById('runBatchBtn').disabled = true;
+      document.getElementById('resumeBtn').classList.add('hidden');
+      document.getElementById('batchStats').classList.add('hidden');
+      showMsg('batchMsg', 'info', 'Validating batch via US-East NPAC LRN gateway...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          document.getElementById('runBatchBtn').disabled = false;
+          document.getElementById('stSend').textContent = res.counts.SEND_SMS;
+          document.getElementById('stVoip').textContent = res.counts.REVIEW_VOIP;
+          document.getElementById('stSupp').textContent = res.counts.SUPPRESS_SMS;
+          document.getElementById('stInv').textContent = res.counts.DROP_INVALID;
+          document.getElementById('batchStats').classList.remove('hidden');
+
+          if (res.account) renderAccount(res.account);
+
+          if (res.hasMore) {
+            lastResumeOffset = res.nextOffset;
+            document.getElementById('resumeBtn').classList.remove('hidden');
+            showMsg('batchMsg', 'info', 'Checkpoint saved at ' + res.processedRows + '/' + res.totalNonEmpty + ' rows (6-min Apps Script guard). Click Resume to finish.');
+          } else {
+            document.getElementById('runBatchBtn').classList.add('hidden');
+            showMsg('batchMsg', 'ok', 'Done! Validated ' + res.processedRows + ' rows in ' + (res.elapsedMs / 1000).toFixed(1) + 's → Columns ' + res.outputRangeA1 + (res.cleanTabName ? ' + [' + res.cleanTabName + ']' : '') + '.');
+          }
+        })
+        .withFailureHandler(function(err) {
+          document.getElementById('runBatchBtn').disabled = false;
+          showMsg('batchMsg', 'err', err && err.message ? err.message : String(err));
+        })
+        .bpvRunSidebarBatch(opts);
+    }
+
+    function resumeBatch() {
+      runBatch(lastResumeOffset);
+    }
+
+    function freezeAllBpv() {
+      document.getElementById('freezeAllBtn').disabled = true;
+      google.script.run
+        .withSuccessHandler(function(r) {
+          document.getElementById('freezeAllBtn').disabled = false;
+          showMsg('freezeMsg', 'ok', 'Frozen ' + r.frozenCells + ' =BPV_* formula cells to static values (other sheet formulas untouched).');
+        })
+        .withFailureHandler(function(err) {
+          document.getElementById('freezeAllBtn').disabled = false;
+          showMsg('freezeMsg', 'err', err && err.message ? err.message : String(err));
+        })
+        .bpvFreezeAllFormulasOnSheet();
+    }
+
+    function freezeSelection() {
+      google.script.run
+        .withSuccessHandler(function(r) {
+          showMsg('freezeMsg', 'ok', 'Frozen selected range (' + r.rangeA1 + ') to static values.');
+        })
+        .withFailureHandler(function(err) {
+          showMsg('freezeMsg', 'err', err && err.message ? err.message : String(err));
+        })
+        .bpvFreezeSelectionToValues();
+    }
+
+    function exportCleanTabNow() {
+      google.script.run
+        .withSuccessHandler(function(r) {
+          showMsg('freezeMsg', 'ok', 'Created [' + r.tabName + '] with ' + r.keptRows + ' clean mobile rows (' + r.droppedRows + ' VoIP/landline/invalid/duplicate rows excluded).');
+        })
+        .withFailureHandler(function(err) {
+          showMsg('freezeMsg', 'err', err && err.message ? err.message : String(err));
+        })
+        .bpvExportCleanMobilesTab();
+    }
+
+    refreshState();
+  </script>
+</body>
+</html>

@@ -1,7 +1,8 @@
-# Google Sheets Phone Number Validation: Zero-Add-On 1,000-Row Script & Cached Formulas
+# Google Sheets Phone Number Validation: Scrubber Sidebar, 1,000-Row Batch Script & 6 Cached `=BPV_*` Formulas (`v1.2.0`)
 
 > **Live Guide URL**: `https://bulkphonevalidator.com/integrations/google-sheets`
-> **US-East Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **1,000-Row E2E Receipt**: `reports/google-sheets-1000row-e2e-20261231.json` (`967 ms` batch / `555 ms` `Idempotent-Replayed: true`)
+> **Open-Source Add-on Package (`@OnlyCurrentDoc`)**: [`packages/google-sheets-addon/`](../../packages/google-sheets-addon) (`Code.gs` + `Sidebar.html` + `appsscript.json`)
+> **US-East Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **Verified E2E Receipts**: `reports/google-sheets-1000row-e2e-20261231.json` & `reports/stage35-gsheets-sidebar-addon-e2e-20261231.json`
 
 ## 1. Why Validate Phone Numbers Directly Inside Google Sheets?
 
@@ -114,7 +115,22 @@ function bpvFreezeSelectionToValues() {
 }
 ```
 
-## 4. Returned Column Mapping Table
+## 4. Interactive `300px` Scrubber Sidebar & 6 Cached `=BPV_*` Formulas (`packages/google-sheets-addon`)
+
+Install [`packages/google-sheets-addon`](../../packages/google-sheets-addon) via copy-paste or `@google/clasp` for auto-sniffed phone columns, in-sidebar `$0` `bpv_test_` sandbox key minting, `[Clean Mobiles]` tab export, and all 6 cached custom functions (single cell `A2` or vertical array range `A2:A50`):
+
+| Formula | Output |
+| :--- | :--- |
+| `=BPV_VALIDATE(A2, "US")` | 5-column spill: `[Clean_E164, Line_Type, Live_Carrier, VoIP_Risk_0_100, SMS_Action]` |
+| `=BPV_LINE_TYPE(A2, "US")` | `"mobile"`, `"voip"`, `"landline"`, `"toll_free"`, `"invalid"` |
+| `=BPV_CARRIER(A2, "US")` | Live serving operator via `live_npac_lrn` & `3,066` OCNs |
+| `=BPV_VOIP_RISK(A2, "US")` | Numeric `0–100` disposable VoIP / TextNow burner risk |
+| `=BPV_E164(A2, "US")` | Clean ITU-T E.164 phone string (`"+14158586273"`) |
+| `=BPV_SMS_SAFE(A2, "US")` | `"SEND_SMS"`, `"REVIEW_VOIP"`, `"SUPPRESS_SMS"`, `"DROP_INVALID"` |
+
+All 6 formulas share a 6-hour `CacheService.getDocumentCache()` layer (`0` duplicate HTTP calls across columns), 24-hour SHA-256 `Idempotency-Key` replay (`$0`), and 1-click spill-safe **`Freeze All =BPV_* Formulas ($0 Lock)`** (leaves `=SUM` and `=VLOOKUP` untouched).
+
+## 5. Returned Column Mapping Table
 
 | Sheet Column | API Field | Example Value | Sheet Filter / CRM Action |
 | :--- | :--- | :--- | :--- |
@@ -126,7 +142,7 @@ function bpvFreezeSelectionToValues() {
 | `TCPA_Quiet_Hours` (`Col G`) | `quiet_hours_local` | `"20:00-08:00"` | State mini-TCPA calling window |
 | `SMS_Action` (`Col H`) | Computed | `"SEND_SMS"` / `"REVIEW_VOIP"` / `"SUPPRESS_SMS"` | 1-click SMS routing filter |
 
-## 5. Pricing & Zero-Double-Charge Retry Guarantee
+## 6. Pricing & Zero-Double-Charge Retry Guarantee
 
 - **$0.0035 per lookup** ($0.0033 at 250k+, $0.0031 at 1M+); **100 free live checks** on signup; prepaid balance from **$10** never expires ($0 monthly fee).
 - Blank cells, `4xx/5xx` errors, and 24-hour `Idempotency-Key` retries cost **$0**.
