@@ -1,8 +1,8 @@
 {
   "name": "bulkphonevalidator-mcp",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "mcpName": "io.github.DAYEGE118/bulkphonevalidator",
-  "description": "Official zero-dependency Model Context Protocol (MCP) server for BulkPhoneValidator — real-time phone validation, LRN carrier lookup, 0-100 disposable VoIP/TextNow risk scoring, batch scrubbing & instant $0 sandbox key provisioning",
+  "description": "Official zero-dependency Model Context Protocol (MCP 2025-06-18) server for BulkPhoneValidator - real-time E.164 phone validation, Direct Live NPAC LRN carrier porting, 0-100 disposable VoIP/TextNow risk scoring, batch scrubbing & instant $0 sandbox key provisioning",
   "type": "module",
   "bin": {
     "bulkphonevalidator-mcp": "./index.js"

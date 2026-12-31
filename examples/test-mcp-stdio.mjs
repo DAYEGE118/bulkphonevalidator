@@ -20,6 +20,14 @@ async function testSdkDiscoveryAndSelfHealing() {
   assert.equal(health.service, 'bulkphonevalidator-api');
   console.log('[PASS] Node SDK live /v1/health:', health.version, 'OCNs:', health.ocn_dictionary_loaded);
 
+  // Verify live /.well-known/mcp.json server card alignment
+  const cardRes = await fetch('https://api.bulkphonevalidator.com/.well-known/mcp.json');
+  assert.equal(cardRes.status, 200, 'Expected 200 OK from /.well-known/mcp.json');
+  const card = await cardRes.json();
+  assert.equal(card.protocolVersion, '2025-06-18');
+  assert.equal(card.version, '1.2.0');
+  console.log('[PASS] Live /.well-known/mcp.json server card:', card.name, card.version, card.protocolVersion);
+
   // Verify live 401 self-healing error payload when sending an invalid Bearer key
   const badClient = new BulkPhoneValidatorClient({ apiKey: 'bpv_test_invalid_probe_000' });
   let caught = null;
@@ -37,7 +45,7 @@ async function testSdkDiscoveryAndSelfHealing() {
 
 async function testMcpCliAndHandshake() {
   const verOut = execFileSync(process.execPath, [mcpEntry, '--version'], { encoding: 'utf8' }).trim();
-  assert.equal(verOut, 'bulkphonevalidator-mcp v1.1.0');
+  assert.equal(verOut, 'bulkphonevalidator-mcp v1.2.0');
   console.log('[PASS] MCP CLI --version:', verOut);
 
   const child = spawn(process.execPath, [mcpEntry], {
@@ -58,13 +66,16 @@ async function testMcpCliAndHandshake() {
   });
 
   child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) + '\n');
+  child.stdin.write(
+    JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'initialize', params: { protocolVersion: '2024-11-05' } }) + '\n'
+  );
   child.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
-  child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} }) + '\n');
+  child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'tools/list', params: {} }) + '\n');
   // Test missing key guidance + legacy alias routing (`validate_phone_number`)
   child.stdin.write(
     JSON.stringify({
       jsonrpc: '2.0',
-      id: 3,
+      id: 4,
       method: 'tools/call',
       params: { name: 'validate_phone_number', arguments: { phone: '(415) 858-6273' } }
     }) + '\n'
@@ -73,10 +84,15 @@ async function testMcpCliAndHandshake() {
 
   await new Promise((resolve) => child.on('close', resolve));
 
-  assert.equal(responses.length, 3, 'Expected 3 JSON-RPC responses');
+  assert.equal(responses.length, 4, 'Expected 4 JSON-RPC responses');
+  assert.equal(responses[0].result.protocolVersion, '2025-06-18');
   assert.equal(responses[0].result.serverInfo.name, 'bulkphonevalidator-mcp');
-  assert.equal(responses[0].result.serverInfo.version, '1.1.0');
-  const toolNames = responses[1].result.tools.map((t) => t.name);
+  assert.equal(responses[0].result.serverInfo.version, '1.2.0');
+  assert(typeof responses[0].result.instructions === 'string' && responses[0].result.instructions.length > 40);
+  assert.equal(responses[1].result.protocolVersion, '2024-11-05', 'Expected backwards-compatible 2024-11-05 negotiation');
+
+  const tools = responses[2].result.tools;
+  const toolNames = tools.map((t) => t.name);
   assert.deepEqual(toolNames, [
     'provision_sandbox_key',
     'validate_phone',
@@ -85,9 +101,14 @@ async function testMcpCliAndHandshake() {
     'check_voip_textnow',
     'get_account_balance'
   ]);
-  assert.equal(responses[2].result.isError, true);
-  assert.match(responses[2].result.content[0].text, /provision_sandbox_key/);
-  console.log('[PASS] MCP Server v1.1.0 stdio handshake, 6 tools & self-healing guidance verified:', toolNames.join(', '));
+  for (const t of tools) {
+    assert(typeof t.title === 'string' && t.title.length > 0, `Tool ${t.name} missing title`);
+    assert(t.annotations && typeof t.annotations.readOnlyHint === 'boolean', `Tool ${t.name} missing readOnlyHint`);
+    assert(t.outputSchema && t.outputSchema.type === 'object', `Tool ${t.name} missing outputSchema`);
+  }
+  assert.equal(responses[3].result.isError, true);
+  assert.match(responses[3].result.content[0].text, /provision_sandbox_key/);
+  console.log('[PASS] MCP Server v1.2.0 (2025-06-18 + annotations + outputSchema) stdio handshake verified:', toolNames.join(', '));
 }
 
 await testSdkDiscoveryAndSelfHealing();

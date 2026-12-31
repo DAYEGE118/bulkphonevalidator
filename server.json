@@ -3,7 +3,7 @@
   "name": "io.github.DAYEGE118/bulkphonevalidator",
   "title": "BulkPhoneValidator",
   "description": "Real-time phone validation, LRN carrier porting, 0-100 TextNow/VoIP risk & batch scrubbing.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "websiteUrl": "https://bulkphonevalidator.com/mcp-server",
   "repository": {
     "url": "https://github.com/DAYEGE118/bulkphonevalidator",
@@ -27,7 +27,7 @@
     {
       "registryType": "npm",
       "identifier": "bulkphonevalidator-mcp",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "transport": {
         "type": "stdio"
       },

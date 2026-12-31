@@ -4,7 +4,8 @@ Connect live phone validation, **364,000+ NANPA/CNAC prefixes**, **3,066 carrier
 
 - **Interactive 9-Client Web Hub & 10s `$0` Key Minter**: https://bulkphonevalidator.com/mcp-server
 - **Zero-Install Cloud Remote MCP (Streamable HTTP `2025-06-18`)**: `https://api.bulkphonevalidator.com/mcp` (`https://api.bulkphonevalidator.com/.well-known/mcp.json`)
-- **npm Package (SLSA Provenance v1)**: https://www.npmjs.com/package/bulkphonevalidator-mcp (`v1.1.1`)
+- **npm Package (SLSA Provenance v1)**: https://www.npmjs.com/package/bulkphonevalidator-mcp (`v1.2.0`)
+- **Official MCP Registry (`active`)**: `io.github.DAYEGE118/bulkphonevalidator` (`https://registry.modelcontextprotocol.io/v0/servers?search=bulkphonevalidator`)
 - **OpenAPI 3.1 Schema (ChatGPT / Dify / Relevance AI)**: https://api.bulkphonevalidator.com/openapi.json
 - **Claim 100 Free Live NPAC LRN Checks**: https://bulkphonevalidator.com/account?tab=signup
 
