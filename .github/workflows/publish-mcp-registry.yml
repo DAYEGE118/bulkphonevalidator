@@ -34,7 +34,8 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          PKG_VER=$(node -p "require('./package.json').version")
+          PKG_VER=$(node --input-type=commonjs -p "require('./package.json').version")
+          test -n "${PKG_VER}"
           if npm view "bulkphonevalidator-mcp@${PKG_VER}" version >/dev/null 2>&1; then
             echo "bulkphonevalidator-mcp@${PKG_VER} already published on npm, skipping."
           else
