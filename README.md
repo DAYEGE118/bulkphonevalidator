@@ -4,6 +4,7 @@ Official zero-dependency **1-Line Terminal CSV Scrubber CLI** (`npx -y bulkphone
 
 - **Website & Free Browser Validator:** https://bulkphonevalidator.com/
 - **1-Line Terminal CSV Scrubber CLI (`SLSA Provenance v1`):** `npx -y bulkphonevalidator clean leads.csv -o clean.csv --drop-voip --mobiles-only` ([CLI Guide](./docs/integrations/cli.md))
+- **Python SDK, Pandas DataFrame Scrubber & CLI (`v1.2.0`):** `pip install bulkphonevalidator` ([Python & Pandas Guide](./docs/integrations/python.md) · [`packages/python-sdk`](./packages/python-sdk))
 - **9-Client MCP Setup Hub & Remote MCP (`2025-06-18`):** https://bulkphonevalidator.com/mcp-server (`https://api.bulkphonevalidator.com/mcp`)
 - **Official MCP Registry (`active`) & Server Card:** `io.github.DAYEGE118/bulkphonevalidator` | https://api.bulkphonevalidator.com/.well-known/mcp.json
 - **API Reference & Instant `$0` Key Sandbox:** https://bulkphonevalidator.com/api-docs
@@ -150,16 +151,30 @@ const result = await client.validatePhone('(415) 858-6273', { defaultCountry: 'U
 console.log(result, client.lastRateMeta);
 ```
 
-## Quickstart: Python SDK
+## Quickstart: Python SDK, Pandas DataFrame Scrubber & `bpv` CLI (`v1.2.0`)
+
+```bash
+pip install bulkphonevalidator
+```
 
 ```python
-import os
-from packages.python_sdk.bulkphonevalidator import BulkPhoneValidatorClient
+import pandas as pd
+from bulkphonevalidator import BulkPhoneValidatorClient
 
-client = BulkPhoneValidatorClient(api_key=os.environ["BPV_API_KEY"])
+client = BulkPhoneValidatorClient()  # Reads BPV_API_KEY or ~/.bulkphonevalidator/credentials.json
+if not client.api_key:
+    client.provision_sandbox_key("data@yourcompany.com")  # Instant $0 bpv_test_ key
+
+# 1. Single lookup
 result = client.validate_phone("(415) 858-6273", default_country="US")
-print(result)
+print(result["e164_format"], result["line_type"], result["carrier"], result["risk_score"])
+
+# 2. Clean a Pandas DataFrame in 1 line ($0 blank cells + 30-day local E.164 cache)
+df = pd.read_csv("leads.csv")
+clean_mobiles = client.clean_dataframe(df, column="phone", mobiles_only=True, drop_voip=True, drop_duplicates=True)
 ```
+
+Full Python & Pandas reference: [`docs/integrations/python.md`](./docs/integrations/python.md).
 
 ---
 

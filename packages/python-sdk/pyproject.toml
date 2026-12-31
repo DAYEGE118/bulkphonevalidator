@@ -4,9 +4,55 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bulkphonevalidator"
-version = "1.0.0"
-description = "Official zero-dependency Python SDK for BulkPhoneValidator Telecom Hygiene & VoIP Risk API"
-readme = "../../README.md"
+version = "1.2.0"
+description = "Official zero-dependency Python SDK, Pandas DataFrame scrubber & CLI for BulkPhoneValidator (Live NPAC LRN Porting, 3,066 Carrier OCNs & VoIP Risk)"
+readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-urls = { Homepage = "https://bulkphonevalidator.com/", Documentation = "https://bulkphonevalidator.com/api-docs" }
+authors = [
+  { name = "BulkPhoneValidator", email = "support@bulkphonevalidator.com" }
+]
+keywords = [
+  "phone-validation",
+  "phone-number-validator",
+  "lrn-lookup",
+  "carrier-lookup",
+  "voip-detection",
+  "textnow",
+  "10dlc",
+  "tcpa",
+  "pandas",
+  "data-hygiene"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Telecommunications Industry",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications :: Telephony",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.5.0"]
+
+[project.scripts]
+bulkphonevalidator = "bulkphonevalidator:cli_main"
+bpv = "bulkphonevalidator:cli_main"
+
+[project.urls]
+Homepage = "https://bulkphonevalidator.com/"
+Documentation = "https://bulkphonevalidator.com/api-docs"
+Repository = "https://github.com/DAYEGE118/bulkphonevalidator"
+OpenAPI = "https://api.bulkphonevalidator.com/openapi.json"
+"MCP Server" = "https://bulkphonevalidator.com/mcp-server"
+
+[tool.setuptools]
+py-modules = ["bulkphonevalidator"]
