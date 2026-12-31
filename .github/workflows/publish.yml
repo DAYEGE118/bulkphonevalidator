@@ -1,6 +1,12 @@
 name: Publish SDK & MCP to npm with Provenance
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'packages/node-sdk/**'
+      - '.github/workflows/publish.yml'
   release:
     types: [published]
   workflow_dispatch:
@@ -21,17 +27,31 @@ jobs:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Run live E2E verification
-        run: node examples/test-mcp-stdio.mjs
+      - name: Run CLI & MCP E2E verification
+        run: |
+          node examples/test-cli-clean.mjs
+          node examples/test-mcp-stdio.mjs
 
-      - name: Publish bulkphonevalidator (Node SDK) with OIDC provenance
+      - name: Publish bulkphonevalidator (Node SDK & CLI) with OIDC provenance (if new version)
         working-directory: packages/node-sdk
-        run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          PKG_VER=$(node -p "require('./package.json').version")
+          if npm view "bulkphonevalidator@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "bulkphonevalidator@${PKG_VER} already published on npm, skipping."
+          else
+            npm publish --provenance --access public
+          fi
 
-      - name: Publish bulkphonevalidator-mcp (MCP Server) with OIDC provenance
+      - name: Publish bulkphonevalidator-mcp (MCP Server) with OIDC provenance (if new version)
         working-directory: packages/mcp-server
-        run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          PKG_VER=$(node -p "require('./package.json').version")
+          if npm view "bulkphonevalidator-mcp@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "bulkphonevalidator-mcp@${PKG_VER} already published on npm, skipping."
+          else
+            npm publish --provenance --access public
+          fi

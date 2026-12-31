@@ -1,12 +1,15 @@
-# BulkPhoneValidator Official SDK & MCP Server (`v1.2.0`)
+# BulkPhoneValidator Official SDK, Terminal CSV CLI & MCP Server (`v1.2.0`)
 
-Official zero-dependency **Node.js SDK** (`bulkphonevalidator`), **Python SDK**, and **Model Context Protocol (`2025-06-18`) Server** (`bulkphonevalidator-mcp@1.2.0` + zero-install Streamable HTTP Remote MCP) for [BulkPhoneValidator](https://bulkphonevalidator.com/) — real-time E.164 phone validation, carrier OCN identification, cell vs. landline checks, Direct Live NPAC LRN porting (`live_npac_lrn`), disposable VoIP / TextNow risk scoring (0–100), and 250,000-row async CSV scrubbing.
+Official zero-dependency **1-Line Terminal CSV Scrubber CLI** (`npx -y bulkphonevalidator clean`), **Node.js SDK** (`bulkphonevalidator@1.2.0`), **Python SDK**, and **Model Context Protocol (`2025-06-18`) Server** (`bulkphonevalidator-mcp@1.2.0` + zero-install Streamable HTTP Remote MCP) for [BulkPhoneValidator](https://bulkphonevalidator.com/) — real-time E.164 phone validation, carrier OCN identification, cell vs. landline checks, Direct Live NPAC LRN porting (`live_npac_lrn`), disposable VoIP / TextNow risk scoring (0–100), and 250,000-row async CSV scrubbing.
 
 - **Website & Free Browser Validator:** https://bulkphonevalidator.com/
+- **1-Line Terminal CSV Scrubber CLI (`SLSA Provenance v1`):** `npx -y bulkphonevalidator clean leads.csv -o clean.csv --drop-voip --mobiles-only` ([CLI Guide](./docs/integrations/cli.md))
 - **9-Client MCP Setup Hub & Remote MCP (`2025-06-18`):** https://bulkphonevalidator.com/mcp-server (`https://api.bulkphonevalidator.com/mcp`)
 - **Official MCP Registry (`active`) & Server Card:** `io.github.DAYEGE118/bulkphonevalidator` | https://api.bulkphonevalidator.com/.well-known/mcp.json
 - **API Reference & Instant `$0` Key Sandbox:** https://bulkphonevalidator.com/api-docs
 - **GoHighLevel 10DLC Webhook Guide:** https://bulkphonevalidator.com/integrations/gohighlevel ([Markdown Doc](./docs/integrations/gohighlevel.md))
+- **Google Sheets 1,000-Row Script & Cached Formula Guide:** https://bulkphonevalidator.com/integrations/google-sheets ([Markdown Doc](./docs/integrations/google-sheets.md))
+- **Official Zapier 3-Action Guide (`App #254422`):** https://bulkphonevalidator.com/integrations/zapier ([Markdown Doc](./docs/integrations/zapier.md))
 - **US-East Agent Discovery & `/llms.txt`:** https://api.bulkphonevalidator.com/ | https://api.bulkphonevalidator.com/llms.txt
 - **OpenAPI 3.1 Spec:** https://api.bulkphonevalidator.com/openapi.json
 - **Official Zapier Integration (Instant Connect):** https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
@@ -104,6 +107,26 @@ Full 9-client configuration guide (including Gemini CLI, Cline, Antigravity, and
 
 ---
 
+## Quickstart: 1-Line Terminal CSV Scrubber CLI (`npx`)
+
+Scrub local `.csv` or `.tsv` lead exports directly in your terminal or CI/CD pipeline without uploading files to any browser UI (full flags & CI guide: [`docs/integrations/cli.md`](./docs/integrations/cli.md)):
+
+```bash
+# Keep clean mobile numbers, drop TextNow/VoIP burners, landlines & duplicates
+BPV_API_KEY=bpv_live_xxx npx -y bulkphonevalidator clean leads.csv -o clean.csv --drop-voip --mobiles-only --drop-duplicates
+
+# Zero-signup $0 sandbox test run (auto-mints & caches a bpv_test_ key)
+npx -y bulkphonevalidator clean leads.csv -o clean.csv --sandbox-email dev@yourcompany.com -y
+
+# Offline column check & exact USD cost quote (0 API lookups executed)
+npx -y bulkphonevalidator clean leads.csv --dry-run
+```
+
+- **Auto-Sniffs Phone Column & Preserves All Columns:** Automatically detects your phone column and appends `bpv_e164`, `bpv_valid`, `bpv_line_type`, `bpv_carrier`, `bpv_ported`, `bpv_disposable_voip`, `bpv_risk_score`, `bpv_quiet_hours`, and `bpv_sms_action` (`SEND_SMS` / `REVIEW_VOIP` / `SUPPRESS_SMS` / `DROP_INVALID`).
+- **Zero-Waste Billing Safety Guarantee:** **`$0`** on blank rows, `4xx` validation errors, `429` rate limits, and `5xx` timeouts; **`$0`** on 24-hour interrupted retries (`Idempotency-Key` SHA-256 chunk replay); and **`$0`** on repeat numbers cleaned on your machine within **30 days** (built-in `~/.bulkphonevalidator/cache-v1.json` local cache).
+
+---
+
 ## Quickstart: Node.js SDK
 
 ```bash
@@ -134,10 +157,11 @@ print(result)
 
 ---
 
-## Official Zapier, n8n & GoHighLevel Integrations
+## Official Zapier, Google Sheets, n8n & GoHighLevel Integrations
 
 - **GoHighLevel 10DLC Webhook Guide:** https://bulkphonevalidator.com/integrations/gohighlevel ([`docs/integrations/gohighlevel.md`](./docs/integrations/gohighlevel.md))
-- **Zapier:** https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
+- **Google Sheets 1,000-Row Script & Cached Formula Guide:** https://bulkphonevalidator.com/integrations/google-sheets ([`docs/integrations/google-sheets.md`](./docs/integrations/google-sheets.md))
+- **Zapier (`App #254422`):** https://bulkphonevalidator.com/integrations/zapier ([`docs/integrations/zapier.md`](./docs/integrations/zapier.md)) · Invite: https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
 - **n8n Community / Verified Node:** Install `n8n-nodes-bulkphonevalidator` in n8n Community Nodes (`usableAsTool: true` for n8n AI Agents).
 
 ## Why BulkPhoneValidator?

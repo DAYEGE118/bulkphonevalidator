@@ -1,5 +1,9 @@
 const DEFAULT_BASE_URL = 'https://api.bulkphonevalidator.com';
-const SDK_VERSION = '1.1.0';
+export const SDK_VERSION = '1.2.0';
+
+function sleepMs(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 export class BulkPhoneValidatorError extends Error {
   constructor(message, { status = 0, code = 'request_failed', body = null, headers = {} } = {}) {
@@ -18,10 +22,18 @@ export class BulkPhoneValidatorError extends Error {
 }
 
 export class BulkPhoneValidatorClient {
-  constructor({ apiKey, baseUrl = DEFAULT_BASE_URL, timeoutMs = 15000 } = {}) {
+  constructor({
+    apiKey,
+    baseUrl = DEFAULT_BASE_URL,
+    timeoutMs = 20000,
+    clientHeader = `bulkphonevalidator-node-sdk/${SDK_VERSION}`,
+    maxRetries = 2
+  } = {}) {
     this.apiKey = apiKey || process.env.BPV_API_KEY || '';
     this.baseUrl = String(baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
-    this.timeoutMs = Number(timeoutMs || 15000);
+    this.timeoutMs = Number(timeoutMs || 20000);
+    this.clientHeader = String(clientHeader || `bulkphonevalidator-node-sdk/${SDK_VERSION}`);
+    this.maxRetries = Math.max(0, Number(maxRetries ?? 2));
     this.lastRateMeta = null;
   }
 
@@ -45,51 +57,67 @@ export class BulkPhoneValidatorClient {
 
     const headers = {
       Accept: 'application/json',
-      'X-BPV-Client': `bulkphonevalidator-node-sdk/${SDK_VERSION}`
+      'X-BPV-Client': this.clientHeader
     };
     if (requireAuth) headers.Authorization = `Bearer ${this.apiKey}`;
     if (body !== null) headers['Content-Type'] = 'application/json';
     if (idempotencyKey) headers['Idempotency-Key'] = String(idempotencyKey);
 
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+    let attempt = 0;
+    while (true) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), this.timeoutMs);
 
-    try {
-      const res = await fetch(`${this.baseUrl}${endpoint}`, {
-        method,
-        headers,
-        body: body !== null ? JSON.stringify(body) : undefined,
-        signal: controller.signal
-      });
-
-      const hdrMeta = {
-        creditsRemaining: res.headers.get('x-credits-remaining') !== null ? Number(res.headers.get('x-credits-remaining')) : null,
-        keyMode: res.headers.get('x-key-mode') || null,
-        rateLimit: res.headers.get('x-ratelimit-limit') !== null ? Number(res.headers.get('x-ratelimit-limit')) : null,
-        rateLimitRemaining: res.headers.get('x-ratelimit-remaining') !== null ? Number(res.headers.get('x-ratelimit-remaining')) : null,
-        retryAfter: res.headers.get('retry-after') || null
-      };
-      this.lastRateMeta = hdrMeta;
-
-      const text = await res.text();
-      let data = null;
       try {
-        data = text ? JSON.parse(text) : null;
-      } catch {
-        data = { raw: text };
-      }
-      if (!res.ok) {
-        const msg = (data && (data.message || data.error)) || `HTTP ${res.status}`;
-        throw new BulkPhoneValidatorError(msg, {
-          status: res.status,
-          code: (data && data.error) || `http_${res.status}`,
-          body: data,
-          headers: { 'retry-after': hdrMeta.retryAfter }
+        const res = await fetch(`${this.baseUrl}${endpoint}`, {
+          method,
+          headers,
+          body: body !== null ? JSON.stringify(body) : undefined,
+          signal: controller.signal
         });
+
+        const hdrMeta = {
+          creditsRemaining: res.headers.get('x-credits-remaining') !== null ? Number(res.headers.get('x-credits-remaining')) : null,
+          keyMode: res.headers.get('x-key-mode') || null,
+          rateLimit: res.headers.get('x-ratelimit-limit') !== null ? Number(res.headers.get('x-ratelimit-limit')) : null,
+          rateLimitRemaining: res.headers.get('x-ratelimit-remaining') !== null ? Number(res.headers.get('x-ratelimit-remaining')) : null,
+          retryAfter: res.headers.get('retry-after') || null,
+          idempotentReplayed: res.headers.get('idempotent-replayed') === 'true'
+        };
+        this.lastRateMeta = hdrMeta;
+
+        const text = await res.text();
+        let data = null;
+        try {
+          data = text ? JSON.parse(text) : null;
+        } catch {
+          data = { raw: text };
+        }
+
+        if (res.status === 429 && attempt < this.maxRetries) {
+          attempt += 1;
+          const retrySec =
+            (data && data.retry_after_seconds != null ? Number(data.retry_after_seconds) : null) ??
+            (hdrMeta.retryAfter ? Number(hdrMeta.retryAfter) : null) ??
+            1.1;
+          const waitMs = Math.min(10000, Math.max(300, Math.ceil(retrySec * 1000) + 120));
+          await sleepMs(waitMs);
+          continue;
+        }
+
+        if (!res.ok) {
+          const msg = (data && (data.message || data.error)) || `HTTP ${res.status}`;
+          throw new BulkPhoneValidatorError(msg, {
+            status: res.status,
+            code: (data && data.error) || `http_${res.status}`,
+            body: data,
+            headers: { 'retry-after': hdrMeta.retryAfter }
+          });
+        }
+        return data;
+      } finally {
+        clearTimeout(timer);
       }
-      return data;
-    } finally {
-      clearTimeout(timer);
     }
   }
 
@@ -126,9 +154,11 @@ export class BulkPhoneValidatorClient {
     return this._request('GET', '/v1/account');
   }
 
-  async provisionSandboxKey(email, { activate = true } = {}) {
+  async provisionSandboxKey(email, { activate = true, client = 'node-sdk', attribution = undefined } = {}) {
+    const payload = { email: String(email || '').trim(), client };
+    if (attribution && typeof attribution === 'object') payload.attribution = attribution;
     const data = await this._request('POST', '/v1/auth/sandbox-key', {
-      body: { email: String(email || '').trim(), client: 'node-sdk' },
+      body: payload,
       requireAuth: false
     });
     if (activate && data && data.api_key) {

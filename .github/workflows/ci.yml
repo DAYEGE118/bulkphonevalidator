@@ -17,8 +17,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Syntax & live E2E verification
+      - name: Syntax, CLI & live E2E verification
         run: |
           node -c packages/node-sdk/index.js
+          node -c packages/node-sdk/cli.js
           node -c packages/mcp-server/index.js
+          node examples/test-cli-clean.mjs
           node examples/test-mcp-stdio.mjs
