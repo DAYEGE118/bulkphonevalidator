@@ -1,0 +1,137 @@
+{
+  "allowCustomDataForDataTypeAny": false,
+  "functions": [
+    {
+      "id": "VALIDATE",
+      "name": "VALIDATE",
+      "description": "Validate a phone number and spill 5 columns: [E.164, Line_Type, Live_Carrier, VoIP_Risk_0_100, SMS_Action] (30-day $0 local cache).",
+      "helpUrl": "https://bulkphonevalidator.com/api-docs",
+      "parameters": [
+        {
+          "name": "phone",
+          "description": "Phone number cell or string (e.g. A2 or \"(415) 858-6273\").",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "description": "Optional ISO-2 default country code (default \"US\").",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      }
+    },
+    {
+      "id": "LINETYPE",
+      "name": "LINETYPE",
+      "description": "Return telecom line type: mobile, landline, voip, toll_free, or invalid (30-day $0 local cache).",
+      "helpUrl": "https://bulkphonevalidator.com/api-docs",
+      "parameters": [
+        {
+          "name": "phone",
+          "description": "Phone number cell or string.",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "description": "Optional ISO-2 default country code (default \"US\").",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "CARRIER",
+      "name": "CARRIER",
+      "description": "Return live carrier brand via 364k+ NANPA/CNAC blocks, 3,066 OCNs & live NPAC LRN routing (30-day $0 local cache).",
+      "helpUrl": "https://bulkphonevalidator.com/api-docs",
+      "parameters": [
+        {
+          "name": "phone",
+          "description": "Phone number cell or string.",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "description": "Optional ISO-2 default country code (default \"US\").",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "VOIPRISK",
+      "name": "VOIPRISK",
+      "description": "Return disposable VoIP / TextNow / virtual burner risk score from 0 to 100 (30-day $0 local cache).",
+      "helpUrl": "https://bulkphonevalidator.com/api-docs",
+      "parameters": [
+        {
+          "name": "phone",
+          "description": "Phone number cell or string.",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "description": "Optional ISO-2 default country code (default \"US\").",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "type": "number"
+      }
+    },
+    {
+      "id": "E164",
+      "name": "E164",
+      "description": "Normalize phone number to clean ITU-T E.164 format (e.g. +14158586273) or empty string if invalid.",
+      "helpUrl": "https://bulkphonevalidator.com/api-docs",
+      "parameters": [
+        {
+          "name": "phone",
+          "description": "Phone number cell or string.",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "description": "Optional ISO-2 default country code (default \"US\").",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "SMSSAFE",
+      "name": "SMSSAFE",
+      "description": "Return 10DLC SMS routing verdict: SEND_SMS, VOICE_ONLY, REVIEW_VOIP, BLOCK_DISPOSABLE, or DROP_INVALID.",
+      "helpUrl": "https://bulkphonevalidator.com/api-docs",
+      "parameters": [
+        {
+          "name": "phone",
+          "description": "Phone number cell or string.",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "description": "Optional ISO-2 default country code (default \"US\").",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "type": "string"
+      }
+    }
+  ]
+}

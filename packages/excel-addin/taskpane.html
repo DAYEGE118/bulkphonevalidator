@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BulkPhoneValidator — Excel Phone Scrubber</title>
+  <link rel="stylesheet" href="./taskpane.css"/>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-brand">
+      <img src="./assets/icon-32.png" alt="BPV" class="hdr-logo"/>
+      <div>
+        <div class="hdr-title">BulkPhoneValidator</div>
+        <div class="hdr-sub">Live NPAC LRN · VoIP · 10DLC</div>
+      </div>
+    </div>
+    <button id="walletPillBtn" class="wallet-pill" type="button" title="Configure API Key">
+      <span id="walletModeDot" class="mode-dot"></span>
+      <span id="walletPillText">Setup $0 Key</span>
+    </button>
+  </header>
+
+  <section id="onboardBanner" class="onboard-card">
+    <div class="onboard-title">Instant $0 Sandbox Key (10 Seconds)</div>
+    <div class="onboard-desc">Test column scrubbing &amp; <code>=BPV.*</code> formulas free (1 req/s, no card) or paste your <code>bpv_live_</code> key.</div>
+    <div class="row-inline">
+      <input id="sandboxEmailInput" type="email" placeholder="you@company.com" autocomplete="email"/>
+      <button id="mintSandboxBtn" type="button" class="btn-primary">Mint $0 Key</button>
+    </div>
+    <div id="onboardStatus" class="status-msg hidden"></div>
+  </section>
+
+  <nav class="tabs">
+    <button type="button" class="tab active" data-tab="scrub">Scrub Sheet</button>
+    <button type="button" class="tab" data-tab="formulas">=BPV.* Formulas</button>
+    <button type="button" class="tab" data-tab="wallet">Single &amp; Key</button>
+  </nav>
+
+  <!-- TAB 1: SCRUB SHEET -->
+  <main id="tab-scrub" class="panel">
+    <div class="card">
+      <div class="card-hdr">
+        <span class="card-title">1. Active Worksheet Column</span>
+        <button id="detectColsBtn" type="button" class="btn-ghost-sm">Refresh Sheet</button>
+      </div>
+      <div class="field-grid">
+        <label class="field">
+          <span>Phone Column</span>
+          <select id="phoneColSelect">
+            <option value="0">Col A — Phone</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Default Country</span>
+          <select id="countrySelect">
+            <option value="US">US (+1)</option>
+            <option value="CA">CA (+1)</option>
+            <option value="GB">GB (+44)</option>
+            <option value="AU">AU (+61)</option>
+            <option value="DE">DE (+49)</option>
+            <option value="FR">FR (+33)</option>
+            <option value="MX">MX (+52)</option>
+            <option value="IN">IN (+91)</option>
+            <option value="SG">SG (+65)</option>
+          </select>
+        </label>
+      </div>
+      <label class="chk-row">
+        <input id="exportCleanTabChk" type="checkbox" checked/>
+        <span>Also export deduplicated <strong>SEND_SMS</strong> mobiles to <code>Clean_Mobiles</code> tab</span>
+      </label>
+    </div>
+
+    <div class="card quote-card">
+      <div class="card-hdr">
+        <span class="card-title">2. Pre-Run Exact Cost Quote ($0 Dry-Run)</span>
+        <button id="calcQuoteBtn" type="button" class="btn-ghost-sm">Recalculate</button>
+      </div>
+      <div class="quote-grid">
+        <div><span>Active Sheet</span><strong id="qSheetName">—</strong></div>
+        <div><span>Non-Empty Rows</span><strong id="qNonEmpty">0</strong></div>
+        <div><span>Blank ($0 Skip)</span><strong id="qBlank">0</strong></div>
+        <div><span>30d $0 Cache</span><strong id="qCached" class="txt-ok">0</strong></div>
+        <div><span>Duplicates</span><strong id="qDupes">0</strong></div>
+        <div><span>Net API Lookups</span><strong id="qNetApi">0</strong></div>
+      </div>
+      <div class="quote-total">
+        <span>Estimated Cost</span>
+        <strong id="qEstCost">$0.00 (Sandbox)</strong>
+      </div>
+      <div class="quote-foot">Blank cells, 4xx/5xx errors, 24h retries &amp; 30-day cached numbers always cost <strong>$0.00</strong>.</div>
+    </div>
+
+    <button id="runScrubBtn" type="button" class="btn-primary btn-block">Scrub Sheet &amp; Append 7 BPV_* Columns</button>
+    <div id="scrubStatus" class="status-msg hidden"></div>
+
+    <div id="scrubSummaryCard" class="card summary-card hidden">
+      <div class="card-title">Batch Hygiene Summary</div>
+      <div class="pill-stats">
+        <span class="p-stat ok">Mobile: <b id="sumMobile">0</b></span>
+        <span class="p-stat warn">Landline: <b id="sumLandline">0</b></span>
+        <span class="p-stat bad">VoIP/Burner: <b id="sumVoip">0</b></span>
+        <span class="p-stat muted">Invalid: <b id="sumInvalid">0</b></span>
+      </div>
+      <div id="sumDetailText" class="sum-detail"></div>
+    </div>
+  </main>
+
+  <!-- TAB 2: =BPV.* FORMULAS & $0 FREEZE -->
+  <main id="tab-formulas" class="panel hidden">
+    <div class="card">
+      <div class="card-title">6 Cached Excel Formulas (<code>=BPV.*</code>)</div>
+      <p class="card-p">Coalesced into batch requests with a <strong>30-day local $0 E.164 cache</strong> so multiple formulas on the same row only execute 1 lookup.</p>
+      <div class="formula-list">
+        <div class="f-item"><code>=BPV.VALIDATE(A2, "US")</code><span>5-col dynamic spill: E.164, Type, Carrier, Risk, Verdict</span></div>
+        <div class="f-item"><code>=BPV.LINETYPE(A2)</code><span>mobile | landline | voip | toll_free | invalid</span></div>
+        <div class="f-item"><code>=BPV.CARRIER(A2)</code><span>Live NPAC LRN carrier &amp; 3,066 OCN brand</span></div>
+        <div class="f-item"><code>=BPV.VOIPRISK(A2)</code><span>0–100 disposable TextNow / burner risk</span></div>
+        <div class="f-item"><code>=BPV.E164(A2)</code><span>Normalized +14158586273 E.164 string</span></div>
+        <div class="f-item"><code>=BPV.SMSSAFE(A2)</code><span>SEND_SMS | VOICE_ONLY | BLOCK_DISPOSABLE</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Anti-Recalculation $0 Lock</div>
+      <p class="card-p">Convert all <code>=BPV.*</code> formulas on the active sheet into static values before sharing workbooks. Leaves <code>=SUM</code>, <code>=XLOOKUP</code>, and other Excel formulas untouched.</p>
+      <button id="freezeFormulasBtn" type="button" class="btn-secondary btn-block">Freeze All =BPV.* Formulas ($0 Lock)</button>
+      <div id="freezeStatus" class="status-msg hidden"></div>
+    </div>
+  </main>
+
+  <!-- TAB 3: SINGLE LOOKUP & API KEY -->
+  <main id="tab-wallet" class="panel hidden">
+    <div class="card">
+      <div class="card-title">Quick Single Number Lookup</div>
+      <div class="row-inline">
+        <input id="singlePhoneInput" type="text" placeholder="(415) 858-6273"/>
+        <button id="singleCheckBtn" type="button" class="btn-primary">Check</button>
+      </div>
+      <div id="singleStatus" class="status-msg hidden"></div>
+      <div id="singleResultBox" class="single-res hidden">
+        <div class="sr-top">
+          <strong id="srE164">+14158586273</strong>
+          <span id="srVerdict" class="verdict-badge ok">SEND_SMS</span>
+        </div>
+        <div id="srSub" class="sr-sub"></div>
+        <div class="sr-grid">
+          <div><span>Line Type</span><b id="srType">—</b></div>
+          <div><span>Live Carrier</span><b id="srCarrier">—</b></div>
+          <div><span>VoIP Risk</span><b id="srRisk">—</b></div>
+          <div><span>Ported / Region</span><b id="srPorted">—</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">API Key &amp; Wallet Balance</div>
+      <label class="field">
+        <span>Bearer API Key (<code>bpv_live_</code> or <code>bpv_test_</code>)</span>
+        <input id="apiKeyInput" type="password" placeholder="bpv_live_... or bpv_test_..."/>
+      </label>
+      <div class="row-inline" style="margin-top:8px;">
+        <button id="saveKeyBtn" type="button" class="btn-primary" style="flex:1;">Save &amp; Verify Key</button>
+        <a href="https://bulkphonevalidator.com/account?tab=signup&amp;utm_source=excel_addin" target="_blank" rel="noopener" class="btn-link-out">100 Free Live</a>
+      </div>
+      <div id="walletStatus" class="status-msg hidden"></div>
+      <div class="cache-bar">
+        <span id="cacheStatsText">0 numbers in 30d $0 cache</span>
+        <button id="clearCacheBtn" type="button" class="btn-ghost-sm">Clear Cache</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="./taskpane.js"></script>
+</body>
+</html>

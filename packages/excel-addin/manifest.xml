@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
+  <Id>c7d48b2a-91e5-4f38-a6b2-8f50e1201231</Id>
+  <Version>1.2.0.0</Version>
+  <ProviderName>BulkPhoneValidator</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="BulkPhoneValidator — Phone, LRN &amp; VoIP Scrubber"/>
+  <Description DefaultValue="Validate phone columns in Excel: live NPAC LRN carrier, cell vs. landline, TextNow/VoIP risk &amp; 6 cached =BPV.* formulas."/>
+  <IconUrl DefaultValue="https://api.bulkphonevalidator.com/excel-addin/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://api.bulkphonevalidator.com/excel-addin/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://bulkphonevalidator.com/api-docs"/>
+
+  <AppDomains>
+    <AppDomain>https://bulkphonevalidator.com</AppDomain>
+    <AppDomain>https://api.bulkphonevalidator.com</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+
+  <Requirements>
+    <Sets DefaultMinVersion="1.4">
+      <Set Name="ExcelApi" MinVersion="1.4"/>
+    </Sets>
+  </Requirements>
+
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://api.bulkphonevalidator.com/excel-addin/taskpane.html"/>
+  </DefaultSettings>
+
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="BPV.GetStarted.Title"/>
+            <Description resid="BPV.GetStarted.Description"/>
+            <LearnMoreUrl resid="BPV.LearnMore.Url"/>
+          </GetStarted>
+          <FunctionFile resid="BPV.Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="BPV.RibbonGroup">
+                <Label resid="BPV.GroupLabel"/>
+                <Icon>
+                  <bt:Image size="16" resid="BPV.Icon.16"/>
+                  <bt:Image size="32" resid="BPV.Icon.32"/>
+                  <bt:Image size="80" resid="BPV.Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="BPV.TaskpaneButton">
+                  <Label resid="BPV.Button.Label"/>
+                  <Supertip>
+                    <Title resid="BPV.Button.Label"/>
+                    <Description resid="BPV.Button.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="BPV.Icon.16"/>
+                    <bt:Image size="32" resid="BPV.Icon.32"/>
+                    <bt:Image size="80" resid="BPV.Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>ButtonId1</TaskpaneId>
+                    <SourceLocation resid="BPV.Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="BPV.Icon.16" DefaultValue="https://api.bulkphonevalidator.com/excel-addin/assets/icon-16.png"/>
+        <bt:Image id="BPV.Icon.32" DefaultValue="https://api.bulkphonevalidator.com/excel-addin/assets/icon-32.png"/>
+        <bt:Image id="BPV.Icon.80" DefaultValue="https://api.bulkphonevalidator.com/excel-addin/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="BPV.LearnMore.Url" DefaultValue="https://bulkphonevalidator.com/api-docs"/>
+        <bt:Url id="BPV.Commands.Url" DefaultValue="https://api.bulkphonevalidator.com/excel-addin/commands.html"/>
+        <bt:Url id="BPV.Taskpane.Url" DefaultValue="https://api.bulkphonevalidator.com/excel-addin/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="BPV.GetStarted.Title" DefaultValue="Scrub Phone Columns &amp; Use =BPV.* Formulas"/>
+        <bt:String id="BPV.GroupLabel" DefaultValue="Phone Hygiene"/>
+        <bt:String id="BPV.Button.Label" DefaultValue="Phone Scrubber"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="BPV.GetStarted.Description" DefaultValue="Mint a $0 sandbox key in 10 seconds, preview exact USD cost before running lookups, and validate live NPAC LRN carrier, cell vs. landline, and VoIP risk."/>
+        <bt:String id="BPV.Button.Tooltip" DefaultValue="Open BulkPhoneValidator to scrub phone columns, freeze =BPV.* formulas at $0, or export clean SMS mobile numbers."/>
+      </bt:LongStrings>
+    </Resources>
+
+    <!-- Shared Runtime + CustomFunctions (=BPV.*) for Excel 365 / 2021+ / Excel on the Web -->
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Hosts>
+        <Host xsi:type="Workbook">
+          <Runtimes>
+            <Runtime resid="BPV.Taskpane.Url" lifetime="long"/>
+          </Runtimes>
+          <AllFormFactors>
+            <ExtensionPoint xsi:type="CustomFunctions">
+              <Script>
+                <SourceLocation resid="BPV.Functions.Script.Url"/>
+              </Script>
+              <Page>
+                <SourceLocation resid="BPV.Taskpane.Url"/>
+              </Page>
+              <Metadata>
+                <SourceLocation resid="BPV.Functions.Metadata.Url"/>
+              </Metadata>
+              <Namespace resid="BPV.Functions.Namespace"/>
+            </ExtensionPoint>
+          </AllFormFactors>
+          <DesktopFormFactor>
+            <GetStarted>
+              <Title resid="BPV.GetStarted.Title"/>
+              <Description resid="BPV.GetStarted.Description"/>
+              <LearnMoreUrl resid="BPV.LearnMore.Url"/>
+            </GetStarted>
+            <FunctionFile resid="BPV.Taskpane.Url"/>
+            <ExtensionPoint xsi:type="PrimaryCommandSurface">
+              <OfficeTab id="TabHome">
+                <Group id="BPV.RibbonGroup">
+                  <Label resid="BPV.GroupLabel"/>
+                  <Icon>
+                    <bt:Image size="16" resid="BPV.Icon.16"/>
+                    <bt:Image size="32" resid="BPV.Icon.32"/>
+                    <bt:Image size="80" resid="BPV.Icon.80"/>
+                  </Icon>
+                  <Control xsi:type="Button" id="BPV.TaskpaneButton">
+                    <Label resid="BPV.Button.Label"/>
+                    <Supertip>
+                      <Title resid="BPV.Button.Label"/>
+                      <Description resid="BPV.Button.Tooltip"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="BPV.Icon.16"/>
+                      <bt:Image size="32" resid="BPV.Icon.32"/>
+                      <bt:Image size="80" resid="BPV.Icon.80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <TaskpaneId>ButtonId1</TaskpaneId>
+                      <SourceLocation resid="BPV.Taskpane.Url"/>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+        </Host>
+      </Hosts>
+
+      <Resources>
+        <bt:Images>
+          <bt:Image id="BPV.Icon.16" DefaultValue="https://api.bulkphonevalidator.com/excel-addin/assets/icon-16.png"/>
+          <bt:Image id="BPV.Icon.32" DefaultValue="https://api.bulkphonevalidator.com/excel-addin/assets/icon-32.png"/>
+          <bt:Image id="BPV.Icon.80" DefaultValue="https://api.bulkphonevalidator.com/excel-addin/assets/icon-80.png"/>
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="BPV.LearnMore.Url" DefaultValue="https://bulkphonevalidator.com/api-docs"/>
+          <bt:Url id="BPV.Taskpane.Url" DefaultValue="https://api.bulkphonevalidator.com/excel-addin/taskpane.html"/>
+          <bt:Url id="BPV.Functions.Script.Url" DefaultValue="https://api.bulkphonevalidator.com/excel-addin/taskpane.js"/>
+          <bt:Url id="BPV.Functions.Metadata.Url" DefaultValue="https://api.bulkphonevalidator.com/excel-addin/functions.json"/>
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="BPV.Functions.Namespace" DefaultValue="BPV"/>
+          <bt:String id="BPV.GetStarted.Title" DefaultValue="Scrub Phone Columns &amp; Use =BPV.* Formulas"/>
+          <bt:String id="BPV.GroupLabel" DefaultValue="Phone Hygiene"/>
+          <bt:String id="BPV.Button.Label" DefaultValue="Phone Scrubber"/>
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="BPV.GetStarted.Description" DefaultValue="Mint a $0 sandbox key in 10 seconds, preview exact USD cost before running lookups, and validate live NPAC LRN carrier, cell vs. landline, and VoIP risk."/>
+          <bt:String id="BPV.Button.Tooltip" DefaultValue="Open BulkPhoneValidator to scrub phone columns, freeze =BPV.* formulas at $0, or export clean SMS mobile numbers."/>
+        </bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>
