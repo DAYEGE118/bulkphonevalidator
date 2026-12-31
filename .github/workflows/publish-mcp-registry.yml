@@ -1,0 +1,52 @@
+name: Publish MCP Server to npm & Official MCP Registry
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'server.json'
+      - 'packages/mcp-server/**'
+      - '.github/workflows/publish-mcp-registry.yml'
+  workflow_dispatch:
+
+jobs:
+  publish-mcp-and-registry:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Run live MCP E2E verification
+        run: node examples/test-mcp-stdio.mjs
+
+      - name: Publish bulkphonevalidator-mcp to npm with OIDC provenance (if new version)
+        working-directory: packages/mcp-server
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          PKG_VER=$(node -p "require('./package.json').version")
+          if npm view "bulkphonevalidator-mcp@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "bulkphonevalidator-mcp@${PKG_VER} already published on npm, skipping."
+          else
+            npm publish --provenance --access public
+          fi
+
+      - name: Publish server.json to Official MCP Registry via GitHub OIDC
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-publisher.tar.gz
+          tar -xzf /tmp/mcp-publisher.tar.gz -C /tmp mcp-publisher
+          chmod +x /tmp/mcp-publisher
+          /tmp/mcp-publisher validate
+          /tmp/mcp-publisher wait-for-npm
+          /tmp/mcp-publisher login github-oidc
+          /tmp/mcp-publisher publish --skip-existing

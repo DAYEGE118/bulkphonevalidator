@@ -3,6 +3,8 @@
 Official zero-dependency **Model Context Protocol (MCP)** stdio server for **[BulkPhoneValidator](https://bulkphonevalidator.com/)** — real-time phone validation, 364,000+ NANPA/CNAC prefixes, 3,066 carrier OCNs, live NPAC LRN porting, `0–100` disposable VoIP / TextNow risk scoring, and 1,000-number synchronous batch scrubbing.
 
 - **Website & Free 50-Row Validator:** https://bulkphonevalidator.com/
+- **9-Client MCP Setup Hub (Claude, Cursor, Windsurf, VS Code, Gemini CLI, Cline, ChatGPT):** https://bulkphonevalidator.com/mcp-server
+- **Zero-Install Streamable HTTP Remote MCP (`2025-06-18`):** `https://api.bulkphonevalidator.com/mcp` (`/.well-known/mcp.json`)
 - **Interactive API Docs & Instant Key Minting:** https://bulkphonevalidator.com/api-docs
 - **Agent Discovery & `/llms.txt`:** https://api.bulkphonevalidator.com/llms.txt
 - **OpenAPI 3.1 Spec:** https://api.bulkphonevalidator.com/openapi.json

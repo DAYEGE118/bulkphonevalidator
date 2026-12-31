@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.DAYEGE118/bulkphonevalidator",
+  "title": "BulkPhoneValidator",
+  "description": "Real-time phone validation, LRN carrier porting, 0-100 TextNow/VoIP risk & batch scrubbing.",
+  "version": "1.1.1",
+  "websiteUrl": "https://bulkphonevalidator.com/mcp-server",
+  "repository": {
+    "url": "https://github.com/DAYEGE118/bulkphonevalidator",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.bulkphonevalidator.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer bpv_live_ or bpv_test_ API key (if omitted, call provision_sandbox_key in-session)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "bulkphonevalidator-mcp",
+      "version": "1.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BPV_API_KEY",
+          "description": "Optional bpv_live_ or bpv_test_ API key (if omitted, call provision_sandbox_key in-session)",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

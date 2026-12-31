@@ -3,7 +3,9 @@
 Official zero-dependency **Node.js SDK** (`bulkphonevalidator`), **Python SDK**, and **Model Context Protocol (MCP) Server** (`bulkphonevalidator-mcp`) for [BulkPhoneValidator](https://bulkphonevalidator.com/) — real-time phone validation, carrier OCN identification, cell vs. landline checks, disposable VoIP / TextNow risk scoring (0–100), and 250,000-row async CSV scrubbing.
 
 - **Website & Free Browser Validator:** https://bulkphonevalidator.com/
+- **9-Client MCP Setup Hub & Remote MCP (`2025-06-18`):** https://bulkphonevalidator.com/mcp-server (`https://api.bulkphonevalidator.com/mcp`)
 - **API Reference & Instant `$0` Key Sandbox:** https://bulkphonevalidator.com/api-docs
+- **GoHighLevel 10DLC Webhook Guide:** https://bulkphonevalidator.com/integrations/gohighlevel
 - **US-East Agent Discovery & `/llms.txt`:** https://api.bulkphonevalidator.com/ | https://api.bulkphonevalidator.com/llms.txt
 - **OpenAPI 3.1 Spec:** https://api.bulkphonevalidator.com/openapi.json
 - **Official Zapier Integration (Instant Connect):** https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
