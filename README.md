@@ -14,6 +14,8 @@ Official zero-dependency **1-Line Terminal CSV Scrubber CLI** (`npx -y bulkphone
 - **Make.com HTTP & Batch Scenario Guide:** https://bulkphonevalidator.com/integrations/make ([Markdown Doc](./docs/integrations/make.md))
 - **HubSpot Operations Hub & Zapier Guide:** https://bulkphonevalidator.com/integrations/hubspot ([Markdown Doc](./docs/integrations/hubspot.md))
 - **Clay.com `0-Credit` HTTP API Column Guide:** https://bulkphonevalidator.com/integrations/clay ([Markdown Doc](./docs/integrations/clay.md))
+- **ChatGPT Custom GPT Action & OpenAI Responses API Guide:** https://bulkphonevalidator.com/integrations/chatgpt ([Markdown Doc](./docs/integrations/chatgpt.md))
+- **GPT-Optimized OpenAPI 3.1 Spec (`Always Allow`):** https://api.bulkphonevalidator.com/openapi-gpt.json
 - **US-East Agent Discovery & `/llms.txt`:** https://api.bulkphonevalidator.com/ | https://api.bulkphonevalidator.com/llms.txt
 - **OpenAPI 3.1 Spec:** https://api.bulkphonevalidator.com/openapi.json
 - **Official Zapier Integration (Instant Connect):** https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
@@ -170,6 +172,7 @@ print(result)
 - **Make.com HTTP & Batch Scenario Guide:** https://bulkphonevalidator.com/integrations/make ([`docs/integrations/make.md`](./docs/integrations/make.md))
 - **HubSpot Operations Hub Custom Code & Zapier Guide:** https://bulkphonevalidator.com/integrations/hubspot ([`docs/integrations/hubspot.md`](./docs/integrations/hubspot.md))
 - **Clay.com `0-Credit` HTTP API Column Guide:** https://bulkphonevalidator.com/integrations/clay ([`docs/integrations/clay.md`](./docs/integrations/clay.md))
+- **ChatGPT Custom GPT Action & OpenAI Responses API Guide:** https://bulkphonevalidator.com/integrations/chatgpt ([`docs/integrations/chatgpt.md`](./docs/integrations/chatgpt.md))
 
 ## Why BulkPhoneValidator?
 
