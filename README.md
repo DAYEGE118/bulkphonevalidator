@@ -10,6 +10,10 @@ Official zero-dependency **1-Line Terminal CSV Scrubber CLI** (`npx -y bulkphone
 - **GoHighLevel 10DLC Webhook Guide:** https://bulkphonevalidator.com/integrations/gohighlevel ([Markdown Doc](./docs/integrations/gohighlevel.md))
 - **Google Sheets 1,000-Row Script & Cached Formula Guide:** https://bulkphonevalidator.com/integrations/google-sheets ([Markdown Doc](./docs/integrations/google-sheets.md))
 - **Official Zapier 3-Action Guide (`App #254422`):** https://bulkphonevalidator.com/integrations/zapier ([Markdown Doc](./docs/integrations/zapier.md))
+- **n8n Community Node & AI Agent Tool Guide:** https://bulkphonevalidator.com/integrations/n8n ([Markdown Doc](./docs/integrations/n8n.md))
+- **Make.com HTTP & Batch Scenario Guide:** https://bulkphonevalidator.com/integrations/make ([Markdown Doc](./docs/integrations/make.md))
+- **HubSpot Operations Hub & Zapier Guide:** https://bulkphonevalidator.com/integrations/hubspot ([Markdown Doc](./docs/integrations/hubspot.md))
+- **Clay.com `0-Credit` HTTP API Column Guide:** https://bulkphonevalidator.com/integrations/clay ([Markdown Doc](./docs/integrations/clay.md))
 - **US-East Agent Discovery & `/llms.txt`:** https://api.bulkphonevalidator.com/ | https://api.bulkphonevalidator.com/llms.txt
 - **OpenAPI 3.1 Spec:** https://api.bulkphonevalidator.com/openapi.json
 - **Official Zapier Integration (Instant Connect):** https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
@@ -157,12 +161,15 @@ print(result)
 
 ---
 
-## Official Zapier, Google Sheets, n8n & GoHighLevel Integrations
+## Official Zapier, Google Sheets, n8n, Make, HubSpot, Clay & GoHighLevel Integrations
 
 - **GoHighLevel 10DLC Webhook Guide:** https://bulkphonevalidator.com/integrations/gohighlevel ([`docs/integrations/gohighlevel.md`](./docs/integrations/gohighlevel.md))
 - **Google Sheets 1,000-Row Script & Cached Formula Guide:** https://bulkphonevalidator.com/integrations/google-sheets ([`docs/integrations/google-sheets.md`](./docs/integrations/google-sheets.md))
 - **Zapier (`App #254422`):** https://bulkphonevalidator.com/integrations/zapier ([`docs/integrations/zapier.md`](./docs/integrations/zapier.md)) · Invite: https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
-- **n8n Community / Verified Node:** Install `n8n-nodes-bulkphonevalidator` in n8n Community Nodes (`usableAsTool: true` for n8n AI Agents).
+- **n8n Community / Verified Node (`n8n-nodes-bulkphonevalidator`):** https://bulkphonevalidator.com/integrations/n8n ([`docs/integrations/n8n.md`](./docs/integrations/n8n.md))
+- **Make.com HTTP & Batch Scenario Guide:** https://bulkphonevalidator.com/integrations/make ([`docs/integrations/make.md`](./docs/integrations/make.md))
+- **HubSpot Operations Hub Custom Code & Zapier Guide:** https://bulkphonevalidator.com/integrations/hubspot ([`docs/integrations/hubspot.md`](./docs/integrations/hubspot.md))
+- **Clay.com `0-Credit` HTTP API Column Guide:** https://bulkphonevalidator.com/integrations/clay ([`docs/integrations/clay.md`](./docs/integrations/clay.md))
 
 ## Why BulkPhoneValidator?
 
