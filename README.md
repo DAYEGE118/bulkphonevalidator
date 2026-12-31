@@ -5,6 +5,7 @@ Official zero-dependency **1-Line Terminal CSV Scrubber CLI** (`npx -y bulkphone
 - **Website & Free Browser Validator:** https://bulkphonevalidator.com/
 - **1-Line Terminal CSV Scrubber CLI (`SLSA Provenance v1`):** `npx -y bulkphonevalidator clean leads.csv -o clean.csv --drop-voip --mobiles-only` ([CLI Guide](./docs/integrations/cli.md))
 - **Python SDK, Pandas DataFrame Scrubber & CLI (`v1.2.0`):** `pip install bulkphonevalidator` ([Python & Pandas Guide](./docs/integrations/python.md) · [`packages/python-sdk`](./packages/python-sdk))
+- **Chrome Extension (MV3 Right-Click & CRM Page Scrubber `v1.2.0`):** Highlight/right-click lookup + active-tab batch scanner + 30-day `$0` local cache ([Chrome Extension Guide](./docs/integrations/chrome-extension.md) · [`packages/chrome-extension`](./packages/chrome-extension))
 - **9-Client MCP Setup Hub & Remote MCP (`2025-06-18`):** https://bulkphonevalidator.com/mcp-server (`https://api.bulkphonevalidator.com/mcp`)
 - **Official MCP Registry (`active`) & Server Card:** `io.github.DAYEGE118/bulkphonevalidator` | https://api.bulkphonevalidator.com/.well-known/mcp.json
 - **API Reference & Instant `$0` Key Sandbox:** https://bulkphonevalidator.com/api-docs

@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "BulkPhoneValidator — Carrier, Line Type & VoIP Lookup",
+  "short_name": "BulkPhoneValidator",
+  "version": "1.2.0",
+  "description": "Right-click or highlight any phone number to check live NPAC LRN carrier, cell vs. landline, and TextNow/VoIP risk in 1 click.",
+  "homepage_url": "https://bulkphonevalidator.com/",
+  "minimum_chrome_version": "109",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "BulkPhoneValidator — Phone Carrier & VoIP Lookup (Alt+Shift+V)",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.bulkphonevalidator.com/*"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+V",
+        "mac": "Alt+Shift+V"
+      },
+      "description": "Open BulkPhoneValidator and validate highlighted phone number"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
