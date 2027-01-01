@@ -2,28 +2,26 @@
 
 Validate phone numbers directly inside **HubSpot, GoHighLevel, Salesforce, Pipedrive, LinkedIn, Gmail, Apollo, or any web directory** without exporting CSVs or leaving your browser tab.
 
-- **Package Source:** [`packages/chrome-extension`](../../packages/chrome-extension) (`Manifest V3` · `v1.2.0`)
-- **Gateway Endpoint:** `https://api.bulkphonevalidator.com` (`X-BPV-Client: chrome-extension/1.2.0`)
+- **Package Source:** [`packages/chrome-extension`](../../packages/chrome-extension) (`Manifest V3` · `v1.3.0`)
+- **Gateway Endpoint:** `https://api.bulkphonevalidator.com` (`X-BPV-Client: chrome-extension/1.3.0`)
 - **First-Touch Attribution:** `chrome_extension`
 
 ---
 
 ## 1. Key Capabilities
 
-1. **Right-Click Highlight & `tel:` Link Lookup (`contextMenus` + `activeTab`)**:
+1. **Free Zero-Login Active-Tab Phone Scanner & Local Cleaner (`$0` / No Account Required)**:
+   - Open the extension toolbar popup and click **"Scan & Clean Active Tab (Free · No Login)"** to extract `tel:` links and visible formatted phone numbers (North American NANPA & international `+` E.164) from the active webpage purely inside your browser.
+   - Standardizes to `E.164`, deduplicates repeated numbers, drops reserved fictional `555` test numbers & invalid lengths locally at `$0` (zero network requests), and lets you **Copy Clean List** or **Download Free CSV** immediately.
+   - When you need live telecom verification on the clean list, click **100 Free Live Checks** (or preview an exact USD cost quote with 30-day `$0` local cache savings if your key is connected).
+2. **Right-Click Highlight & `tel:` Link Lookup (`contextMenus` + `activeTab`)**:
    - Highlight any phone number on a webpage (or right-click a `tel:` link) and choose **"Check Phone — Carrier, Line Type & VoIP"**.
-   - Renders an isolated **Shadow-DOM Floating Card** (`#bpv-ext-shadow-host-v1`) with zero host-page CSS collision, displaying:
-     - `E.164` & National Format + 1-click Copy E.164 / Copy JSON
-     - 10DLC Verdict (`SEND_SMS` · `VOICE_ONLY` · `REVIEW_VOIP` · `BLOCK_DISPOSABLE` · `DROP_INVALID`)
-     - `line_type` (`mobile` / `landline` / `voip` / `toll_free`), `carrier` + `ocn`, `ported` (`Live NPAC LRN`), `risk_score` (`0–100`), `locality` / `region` / `timezone`
-2. **Toolbar Popup & Keyboard Shortcut (`Alt+Shift+V`)**:
+   - Without an API key, displays the cleaned `E.164` format (or fictional `555` flag) locally at `$0`; with a key connected, renders an isolated **Shadow-DOM Floating Card** (`#bpv-ext-shadow-host-v1`) showing `E.164`, 10DLC Verdict (`SEND_SMS` · `VOICE_ONLY` · `REVIEW_VOIP` · `BLOCK_DISPOSABLE` · `DROP_INVALID`), `line_type`, `carrier` + `ocn`, `ported` (`Live NPAC LRN`), `risk_score` (`0–100`), and `locality` / `region` / `timezone`.
+3. **Toolbar Popup & Keyboard Shortcut (`Alt+Shift+V`)**:
    - Automatically detects highlighted phone text on your active tab and validates on open.
-3. **Active-Tab CRM Page Scanner & Batch Scrubber**:
-   - Click **"Scan Active Tab for Phone Numbers"** to extract visible formatted phone numbers & `tel:` links from your current CRM table while ignoring ISO dates, deal IDs, and currency amounts.
-   - Displays an **exact pre-execution USD cost quote** (`total rows`, `30-day $0 local cache hits`, `net API lookups × $0.0035`) before firing `/v1/lookups/batch`.
-   - Filter by **Clean SMS (`mobile`)** or **VoIP / Landline**, and export a clean `.csv` in 1 click.
-4. **Zero Double-Billing Protection**:
-   - **30-Day Local E.164 Cache (`$0`)**: Stored locally in `chrome.storage.local` (up to 2,000 numbers). Re-checking the same number across CRM tabs within 30 days resolves in `0ms` at `$0.00`.
+4. **Live Batch Scrubber & Zero Double-Billing Protection**:
+   - Displays an **exact pre-execution USD cost quote** (`clean rows`, `30-day $0 local cache hits`, `net API lookups × $0.0035`) before firing `/v1/lookups/batch`, then filters **Clean SMS (`mobile`)** vs. **VoIP / Landline** for 1-click CSV export.
+   - **30-Day Local E.164 Cache (`$0`)**: Stored locally in `chrome.storage.local` (up to 2,000 numbers). Re-checking the same number within 30 days resolves in `0ms` at `$0.00`.
    - **24-Hour `Idempotency-Key` Replay & Zero-Loss Billing**: Blank lines, `4xx/429/5xx` errors, and transient retries cost `$0`.
 
 ---

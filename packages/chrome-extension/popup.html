@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BulkPhoneValidator — Carrier &amp; VoIP Lookup</title>
+  <title>BulkPhoneValidator — Free Phone Cleaner &amp; Live LRN Lookup</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
@@ -12,38 +12,104 @@
       <img src="icons/icon-32.png" alt="BPV" class="brand-logo" width="24" height="24" />
       <div>
         <div class="brand-title">BulkPhoneValidator</div>
-        <div class="brand-sub">Live NPAC LRN · Carrier · VoIP Guard</div>
+        <div class="brand-sub">Free Cleaner · Live NPAC LRN · VoIP</div>
       </div>
     </div>
     <button id="walletPill" class="wallet-pill" title="Manage API Key &amp; Wallet">
       <span id="walletModeDot" class="mode-dot"></span>
-      <span id="walletPillText">Setup $0 Key</span>
+      <span id="walletPillText">Free Local Mode</span>
     </button>
   </header>
 
   <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="single" role="tab">Single Lookup</button>
-    <button class="tab" data-tab="batch" role="tab">Scan Page / Batch</button>
+    <button class="tab active" data-tab="batch" role="tab">Scan &amp; Clean <span class="free-chip">FREE</span></button>
+    <button class="tab" data-tab="single" role="tab">Single Lookup</button>
     <button class="tab" data-tab="wallet" role="tab">Key &amp; History</button>
   </nav>
 
-  <!-- Zero-friction onboarding banner shown only when no API key is saved -->
+  <!-- Zero-friction onboarding banner (shown on Single Lookup or on demand when no API key is saved) -->
   <section id="onboardBanner" class="onboard-banner hidden">
-    <div class="onboard-title">Instant $0 Sandbox Key (10 Seconds · No Card)</div>
+    <div class="onboard-head">
+      <div class="onboard-title">Instant $0 Sandbox Key (10 Seconds · No Card)</div>
+      <button id="dismissOnboardBtn" class="icon-close-btn" title="Hide" aria-label="Hide">&times;</button>
+    </div>
     <p class="onboard-desc">Test carrier &amp; VoIP checks right away, or sign in for <strong>100 free Live NPAC LRN checks</strong>.</p>
     <div class="inline-form">
       <input id="quickSandboxEmail" type="email" placeholder="you@company.com" autocomplete="email" />
       <button id="quickSandboxBtn" class="btn primary">Get $0 Key</button>
     </div>
     <div class="onboard-links">
-      <a href="https://bulkphonevalidator.com/account?tab=signup&amp;utm_source=chrome_extension&amp;utm_medium=popup_onboard" target="_blank" rel="noopener">Claim 100 Free Live LRN Checks →</a>
+      <a href="https://bulkphonevalidator.com/account?tab=signup&amp;src=chrome_ext_v130&amp;utm_source=chrome_extension&amp;utm_medium=popup_onboard" target="_blank" rel="noopener">Claim 100 Free Live LRN Checks →</a>
       <button id="jumpPasteKeyBtn" class="text-btn">Have a key?</button>
     </div>
     <div id="onboardMsg" class="status-msg hidden"></div>
   </section>
 
-  <!-- TAB 1: SINGLE LOOKUP -->
-  <main id="tab-single" class="tab-panel active">
+  <!-- TAB 1 (DEFAULT FOR NO-KEY USERS): FREE LOCAL PAGE SCANNER & BATCH SCRUBBER -->
+  <main id="tab-batch" class="tab-panel active">
+    <div class="scan-header">
+      <button id="scanPageBtn" class="btn secondary full-btn">Scan &amp; Clean Active Tab (Free · No Login)</button>
+      <div class="scan-sub-row">
+        <span class="scan-sub-note">100% local in browser: E.164 normalize, dedupe &amp; drop fake 555s ($0).</span>
+        <button id="cleanLocalBtn" class="text-btn">Clean Pasted List</button>
+      </div>
+    </div>
+
+    <textarea id="batchTextarea" rows="3" placeholder="Click 'Scan &amp; Clean Active Tab (Free)' above, or paste raw phone numbers to normalize, dedupe &amp; export free CSV…"></textarea>
+
+    <div id="batchStatus" class="status-msg hidden"></div>
+
+    <!-- FREE LOCAL CLEANER OUTPUT (ZERO LOGIN, ZERO SERVER COST) -->
+    <section id="localCleanWrap" class="local-clean-wrap hidden">
+      <!-- High-intent natural upgrade bar right above clean list -->
+      <div id="liveUpgradeBar" class="upgrade-bar">
+        <div class="upgrade-top">
+          <div class="upgrade-title">Identify Cell vs. Landline, Live Carrier &amp; VoIP Risk</div>
+          <div id="upgradeSubText" class="upgrade-sub">Local E.164 cleanup cannot detect ported carriers, landlines, or disposable VoIP numbers.</div>
+        </div>
+        <div id="upgradeNoKeyActions" class="upgrade-actions">
+          <a id="claim100FreeLink" class="btn primary sm link-btn" href="https://bulkphonevalidator.com/account?tab=signup&amp;src=chrome_ext_v130&amp;utm_source=chrome_extension&amp;utm_medium=free_scanner_cta" target="_blank" rel="noopener">100 Free Live Checks →</a>
+          <button id="openSandboxFromScanBtn" class="btn ghost sm">Try $0 Sandbox Key</button>
+        </div>
+        <div id="upgradeHasKeyActions" class="upgrade-actions hidden">
+          <div id="batchQuoteText" class="quote-text">0 numbers · 30d local cache = $0.</div>
+          <button id="runBatchBtn" class="btn primary sm" disabled>Run Live Check</button>
+        </div>
+      </div>
+
+      <div class="local-stats-bar">
+        <div class="stat-pills">
+          <span class="spill ok"><strong id="locCntClean">0</strong> Clean E.164</span>
+          <span class="spill"><strong id="locCntDup">0</strong> Dupes</span>
+          <span class="spill warn"><strong id="locCntDrop">0</strong> 555/Invalid</span>
+        </div>
+        <div class="export-btns">
+          <button id="copyLocalCleanBtn" class="btn xs ghost" title="Copy clean E.164 list free">Copy Clean List</button>
+          <button id="exportLocalCsvBtn" class="btn xs" title="Download clean CSV locally at $0">Download Free CSV</button>
+        </div>
+      </div>
+      <div id="localCleanList" class="batch-list local-list"></div>
+    </section>
+
+    <!-- LIVE API BATCH RESULTS (WHEN AUTHENTICATED USER RUNS LIVE/SANDBOX CHECK) -->
+    <section id="batchResultsWrap" class="batch-results hidden">
+      <div class="batch-toolbar">
+        <div class="filter-pills">
+          <button class="fpill active" data-filter="all">All (<span id="cntAll">0</span>)</button>
+          <button class="fpill" data-filter="mobile">Clean SMS (<span id="cntMobile">0</span>)</button>
+          <button class="fpill" data-filter="flagged">VoIP/Landline (<span id="cntFlagged">0</span>)</button>
+        </div>
+        <div class="export-btns">
+          <button id="copyBatchCleanBtn" class="btn xs ghost" title="Copy clean mobile E.164 numbers">Copy E.164</button>
+          <button id="exportBatchCsvBtn" class="btn xs">CSV ↓</button>
+        </div>
+      </div>
+      <div id="batchTableBody" class="batch-list"></div>
+    </section>
+  </main>
+
+  <!-- TAB 2: SINGLE LOOKUP -->
+  <main id="tab-single" class="tab-panel hidden">
     <div class="lookup-bar">
       <select id="countrySelect" aria-label="Default Country">
         <option value="US">US / CA (+1)</option>
@@ -63,6 +129,25 @@
     </div>
 
     <div id="singleStatus" class="status-msg hidden"></div>
+
+    <!-- Local format preview shown immediately when checking without an API key -->
+    <section id="localSingleCard" class="result-card hidden">
+      <div class="res-head">
+        <div>
+          <div id="locSingleE164" class="res-e164">+14158586273</div>
+          <div id="locSingleSub" class="res-sub">Free Local E.164 Format Check ($0 · No Login)</div>
+        </div>
+        <span id="locSingleBadge" class="verdict ok">VALID_FORMAT</span>
+      </div>
+      <div class="upgrade-inline-box">
+        <strong>Want Live Carrier, Cell vs. Landline &amp; VoIP Risk?</strong>
+        <p>Claim 100 free live NPAC LRN lookups or mint a $0 sandbox key above in 10 seconds.</p>
+        <div class="res-actions">
+          <a class="btn primary sm link-btn" href="https://bulkphonevalidator.com/account?tab=signup&amp;src=chrome_ext_v130&amp;utm_source=chrome_extension&amp;utm_medium=single_local_cta" target="_blank" rel="noopener">100 Free Live Checks →</a>
+          <button id="copyLocalSingleBtn" class="btn sm ghost">Copy E.164</button>
+        </div>
+      </div>
+    </section>
 
     <section id="singleResultCard" class="result-card hidden">
       <div class="res-head">
@@ -98,7 +183,7 @@
 
       <div id="sandboxUpgradeNote" class="sandbox-note hidden">
         Sandbox key ($0) checks 364k NANPA blocks without live LRN porting.
-        <a href="https://bulkphonevalidator.com/account?tab=signup&amp;utm_source=chrome_extension&amp;utm_medium=sandbox_banner" target="_blank" rel="noopener">Get 100 Free Live LRN Checks →</a>
+        <a href="https://bulkphonevalidator.com/account?tab=signup&amp;src=chrome_ext_v130&amp;utm_source=chrome_extension&amp;utm_medium=sandbox_banner" target="_blank" rel="noopener">Get 100 Free Live LRN Checks →</a>
       </div>
 
       <div class="res-actions">
@@ -109,40 +194,10 @@
     </section>
   </main>
 
-  <!-- TAB 2: SCAN ACTIVE PAGE / BATCH SCRUBBER -->
-  <main id="tab-batch" class="tab-panel hidden">
-    <div class="scan-header">
-      <button id="scanPageBtn" class="btn secondary full-btn">Scan Active Tab for Phone Numbers</button>
-    </div>
-    <textarea id="batchTextarea" rows="5" placeholder="Click 'Scan Active Tab' above, or paste up to 1,000 phone numbers (one per line or comma-separated)…"></textarea>
-
-    <div id="batchQuoteBox" class="quote-box">
-      <div id="batchQuoteText" class="quote-text">0 numbers · 30-day local cache hits &amp; 4xx/5xx errors always $0.</div>
-      <button id="runBatchBtn" class="btn primary sm" disabled>Validate Batch</button>
-    </div>
-
-    <div id="batchStatus" class="status-msg hidden"></div>
-
-    <section id="batchResultsWrap" class="batch-results hidden">
-      <div class="batch-toolbar">
-        <div class="filter-pills">
-          <button class="fpill active" data-filter="all">All (<span id="cntAll">0</span>)</button>
-          <button class="fpill" data-filter="mobile">Clean SMS (<span id="cntMobile">0</span>)</button>
-          <button class="fpill" data-filter="flagged">VoIP/Landline (<span id="cntFlagged">0</span>)</button>
-        </div>
-        <div class="export-btns">
-          <button id="copyBatchCleanBtn" class="btn xs ghost" title="Copy clean mobile E.164 numbers">Copy E.164</button>
-          <button id="exportBatchCsvBtn" class="btn xs">CSV ↓</button>
-        </div>
-      </div>
-      <div id="batchTableBody" class="batch-list"></div>
-    </section>
-  </main>
-
   <!-- TAB 3: API KEY, WALLET & 30-DAY $0 CACHE HISTORY -->
   <main id="tab-wallet" class="tab-panel hidden">
     <section class="panel-box">
-      <div class="box-title">API Key (`bpv_live_` or `bpv_test_`)</div>
+      <div class="box-title">API Key (<code>bpv_live_</code> or <code>bpv_test_</code>)</div>
       <div class="inline-form">
         <input id="apiKeyInput" type="password" placeholder="bpv_live_... or bpv_test_..." autocomplete="off" />
         <button id="toggleKeyVisBtn" class="btn ghost sm" title="Show/Hide">Show</button>
@@ -154,9 +209,9 @@
         <div><span>30-Day Local Cache:</span> <strong id="cacheStatsText">0 cached ($0 repeat checks)</strong></div>
       </div>
       <div class="wallet-links">
-        <a href="https://bulkphonevalidator.com/account?utm_source=chrome_extension&amp;utm_medium=wallet_tab" target="_blank" rel="noopener">Account &amp; Wallet →</a>
-        <a href="https://bulkphonevalidator.com/pricing?utm_source=chrome_extension&amp;utm_medium=wallet_tab" target="_blank" rel="noopener">Pricing</a>
-        <a href="https://bulkphonevalidator.com/api-docs?utm_source=chrome_extension&amp;utm_medium=wallet_tab" target="_blank" rel="noopener">API / MCP Docs</a>
+        <a href="https://bulkphonevalidator.com/account?src=chrome_ext_v130&amp;utm_source=chrome_extension&amp;utm_medium=wallet_tab" target="_blank" rel="noopener">Account &amp; Wallet →</a>
+        <a href="https://bulkphonevalidator.com/pricing?src=chrome_ext_v130&amp;utm_source=chrome_extension&amp;utm_medium=wallet_tab" target="_blank" rel="noopener">Pricing</a>
+        <a href="https://bulkphonevalidator.com/api-docs?src=chrome_ext_v130&amp;utm_source=chrome_extension&amp;utm_medium=wallet_tab" target="_blank" rel="noopener">API / MCP Docs</a>
       </div>
     </section>
 
@@ -179,14 +234,14 @@
         </div>
       </div>
       <div id="historyList" class="history-list">
-        <div class="empty-hint">No lookups yet. Highlight any phone number on a page or check one above.</div>
+        <div class="empty-hint">No lookups yet. Scan any webpage free or check a number above.</div>
       </div>
     </section>
   </main>
 
   <footer class="footbar">
-    <span>Zero-bloat MV3 · 4xx/5xx &amp; 30d local cache = $0</span>
-    <a href="https://bulkphonevalidator.com/" target="_blank" rel="noopener">bulkphonevalidator.com</a>
+    <span>Free Local Cleaner · 4xx/5xx &amp; 30d Cache = $0</span>
+    <a href="https://bulkphonevalidator.com/?src=chrome_ext_v130" target="_blank" rel="noopener">bulkphonevalidator.com</a>
   </footer>
 
   <script src="popup.js"></script>

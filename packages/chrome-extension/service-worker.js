@@ -1,17 +1,18 @@
 'use strict';
 
 /**
- * BulkPhoneValidator Official Chrome Extension (Manifest V3) — v1.2.0
+ * BulkPhoneValidator Official Chrome Extension (Manifest V3) — v1.3.0
  *
  * Security & Billing Design:
+ * - Zero-login $0 local webpage phone extraction, E.164 normalization, deduplication, and 555 test filtering.
  * - Zero broad host permissions (<all_urls> is NOT requested); uses activeTab + contextMenus only on explicit user gesture.
- * - Strictly communicates only with https://api.bulkphonevalidator.com.
+ * - Strictly communicates only with https://api.bulkphonevalidator.com when the user explicitly runs live carrier/VoIP checks.
  * - Built-in 30-day local E.164 cache ($0 repeat lookups, max 2,000 numbers) + 24h SHA-256 Idempotency-Key protection.
  * - Zero third-party analytics, zero remote code, zero upstream telecom vendor disclosure.
  */
 
 const API_BASE = 'https://api.bulkphonevalidator.com';
-const CLIENT_HEADER = 'chrome-extension/1.2.0';
+const CLIENT_HEADER = 'chrome-extension/1.3.0';
 const CACHE_STORAGE_KEY = 'bpv_cache_v1';
 const HISTORY_STORAGE_KEY = 'bpv_history_v1';
 const SETTINGS_STORAGE_KEY = 'bpv_settings_v1';
@@ -233,7 +234,7 @@ async function provisionSandboxKey(email) {
         utm: {
           utm_source: 'chrome_web_store',
           utm_medium: 'browser_extension',
-          utm_campaign: 'stage35_caller_source'
+          utm_campaign: 'chrome_ext_v130'
         }
       }
     })
@@ -559,12 +560,20 @@ function renderOnPageShadowCard(statePayload) {
       </div>
     `;
   } else if (statePayload.state === 'no_key') {
+    const cleanE164 = statePayload.localE164 || '';
+    const localNote = statePayload.localWarning
+      ? `<div class="nat" style="color:#991b1b;margin-bottom:8px;">${esc(statePayload.localWarning)}</div>`
+      : (cleanE164 ? `<div class="num-row" style="margin-bottom:8px;"><div><div class="e164">${esc(cleanE164)}</div><div class="nat">Free Local E.164 Format ($0 · No Login)</div></div><span class="verdict ok">LOCAL_OK</span></div>` : '');
     innerHtml = `
       <div class="body">
+        ${localNote}
         <div class="warn-box">
-          <strong>Connect API Key Once (10 Seconds · $0)</strong>
-          <p>Click the <strong>BulkPhoneValidator</strong> icon in your Chrome toolbar to mint an instant $0 Sandbox Key or claim 100 free Live NPAC LRN checks.</p>
-          <a class="cta-link" href="https://bulkphonevalidator.com/account?tab=signup&utm_source=chrome_extension&utm_medium=context_menu" target="_blank" rel="noopener">Claim 100 Free Live Checks →</a>
+          <strong>Unlock Live Carrier, Cell vs. Landline &amp; VoIP Risk</strong>
+          <p>Claim <strong>100 free live NPAC LRN checks</strong> or click the toolbar icon to mint an instant $0 Sandbox Key (no card).</p>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <a class="cta-link" href="https://bulkphonevalidator.com/account?tab=signup&src=chrome_ext_v130&utm_source=chrome_extension&utm_medium=context_menu" target="_blank" rel="noopener">100 Free Live Checks →</a>
+            ${cleanE164 ? `<button class="btn ghost" id="bpv-copy-local-e164" style="padding:5px 9px;">Copy E.164</button>` : ''}
+          </div>
         </div>
       </div>
     `;
@@ -669,6 +678,17 @@ function renderOnPageShadowCard(statePayload) {
   if (closeBtn) {
     closeBtn.addEventListener('click', () => host.remove());
   }
+  if (statePayload.state === 'no_key' && statePayload.localE164) {
+    const copyLocal = shadow.getElementById('bpv-copy-local-e164');
+    if (copyLocal) {
+      copyLocal.addEventListener('click', () => {
+        navigator.clipboard.writeText(String(statePayload.localE164)).then(() => {
+          copyLocal.textContent = 'Copied!';
+          setTimeout(() => { copyLocal.textContent = 'Copy E.164'; }, 1200);
+        }).catch(() => {});
+      });
+    }
+  }
   if (statePayload.state === 'result' && statePayload.result) {
     const r = statePayload.result;
     const copyE164 = shadow.getElementById('bpv-copy-e164');
@@ -723,12 +743,23 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 
   if (!settings.apiKey) {
     await storageSet({ [PENDING_LOOKUP_KEY]: { phone: rawPhone, ts: Date.now() } });
-    const injected = await tryInjectCardOnTab(tabId, { state: 'no_key', phone: rawPhone });
+    const cand = normalizeCandidateKey(rawPhone, settings.defaultCountry);
+    let localE164 = cand.startsWith('+') ? cand : '';
+    let localWarning = '';
+    if (localE164.startsWith('+1') && localE164.length === 12) {
+      const nxx = localE164.slice(5, 8);
+      const lineNum = Number(localE164.slice(8, 12));
+      if (nxx === '555' && ((lineNum >= 100 && lineNum <= 199) || localE164.endsWith('5555') || localE164.endsWith('1212'))) {
+        localWarning = 'Local check ($0): Reserved fictional 555 test number.';
+        localE164 = '';
+      }
+    }
+    const injected = await tryInjectCardOnTab(tabId, { state: 'no_key', phone: rawPhone, localE164, localWarning });
     if (!injected) {
       chrome.windows.create({
         url: chrome.runtime.getURL('popup.html?standalone=1'),
         type: 'popup',
-        width: 404,
+        width: 408,
         height: 590
       });
     }
