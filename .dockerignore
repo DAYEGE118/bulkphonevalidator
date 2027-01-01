@@ -1,0 +1,16 @@
+.git
+.github
+node_modules
+benchmarks
+docs
+examples
+packages/chrome-extension
+packages/excel-addin
+packages/google-sheets-addon
+packages/mcp-server
+packages/python-sdk
+*.csv
+*.tsv
+*.log
+.env
+.env.*

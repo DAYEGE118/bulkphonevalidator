@@ -6,6 +6,8 @@ Official zero-dependency **1-Line Terminal CSV Scrubber CLI** (`npx -y bulkphone
 - **Open 500-Number North America Benchmark (`libphonenumber` vs. Live NPAC LRN):** [`benchmarks/na-500-lrn-vs-libphonenumber`](./benchmarks/na-500-lrn-vs-libphonenumber) (`51.22%` ported/pooled · `25.61%` line-type flips · `62.4 ms` p50 · redacted CSV + `$0` offline verifier · [Full Analysis](https://bulkphonevalidator.com/blog/libphonenumber-vs-live-lrn-benchmark))
 - **Migrating from Unmaintained Phone Lookup / OSINT CLIs (Compliant Telecom Metadata Only):** https://bulkphonevalidator.com/blog/phoneinfoga-alternative (live NPAC LRN carrier, cell/landline & VoIP risk via browser, `npx`, `pip`, or REST API — zero people search or social scraping)
 - **1-Line Terminal CSV Scrubber CLI (`SLSA Provenance v1`):** `npx -y bulkphonevalidator clean leads.csv -o clean.csv --drop-voip --mobiles-only` ([CLI Guide](./docs/integrations/cli.md))
+- **Docker CLI Container (`GHCR`):** `docker run --rm ghcr.io/dayege118/bulkphonevalidator --help` (zero-dependency Alpine CLI image)
+- **Migration Guides:** [From Twilio Lookup v1/v2](./docs/migrations/from-twilio-lookup.md) · [From `libphonenumber`](./docs/migrations/from-libphonenumber.md) · [From FreeCarrierLookup & NumVerify](./docs/migrations/from-freecarrierlookup-and-numverify.md) · [From Unmaintained PhoneInfoga CLIs](https://bulkphonevalidator.com/blog/phoneinfoga-alternative)
 - **Python SDK, Pandas DataFrame Scrubber & CLI (`v1.2.0`):** `pip install bulkphonevalidator` ([Python & Pandas Guide](./docs/integrations/python.md) · [`packages/python-sdk`](./packages/python-sdk))
 - **Chrome Extension (MV3 Right-Click & CRM Page Scrubber `v1.2.0`):** Highlight/right-click lookup + active-tab batch scanner + 30-day `$0` local cache ([Chrome Extension Guide](./docs/integrations/chrome-extension.md) · [`packages/chrome-extension`](./packages/chrome-extension))
 - **Microsoft Excel Add-in (Shared Runtime Scrubber & 6 `=BPV.*` Formulas `v1.2.0`):** 320px worksheet scrubber + 45ms micro-batch coalescer + 30-day `$0` cache + 1-click `$0` formula freeze lock ([Live Manifest XML](https://api.bulkphonevalidator.com/excel-addin/manifest.xml) · [`packages/excel-addin`](./packages/excel-addin))
@@ -131,6 +133,10 @@ npx -y bulkphonevalidator clean leads.csv -o clean.csv --sandbox-email dev@yourc
 
 # Offline column check & exact USD cost quote (0 API lookups executed)
 npx -y bulkphonevalidator clean leads.csv --dry-run
+
+# Or run via Docker (zero Node.js install required)
+docker run --rm -v "$PWD:/work" -e BPV_API_KEY=bpv_live_xxx \
+  ghcr.io/dayege118/bulkphonevalidator clean leads.csv -o clean.csv --drop-voip --mobiles-only -y
 ```
 
 - **Auto-Sniffs Phone Column & Preserves All Columns:** Automatically detects your phone column and appends `bpv_e164`, `bpv_valid`, `bpv_line_type`, `bpv_carrier`, `bpv_ported`, `bpv_disposable_voip`, `bpv_risk_score`, `bpv_quiet_hours`, and `bpv_sms_action` (`SEND_SMS` / `REVIEW_VOIP` / `SUPPRESS_SMS` / `DROP_INVALID`).
@@ -192,6 +198,15 @@ Full Python & Pandas reference: [`docs/integrations/python.md`](./docs/integrati
 - **HubSpot Operations Hub Custom Code & Zapier Guide:** https://bulkphonevalidator.com/integrations/hubspot ([`docs/integrations/hubspot.md`](./docs/integrations/hubspot.md))
 - **Clay.com `0-Credit` HTTP API Column Guide:** https://bulkphonevalidator.com/integrations/clay ([`docs/integrations/clay.md`](./docs/integrations/clay.md))
 - **ChatGPT Custom GPT Action & OpenAI Responses API Guide:** https://bulkphonevalidator.com/integrations/chatgpt ([`docs/integrations/chatgpt.md`](./docs/integrations/chatgpt.md))
+
+## Migration Guides (Twilio Lookup, `libphonenumber`, FreeCarrierLookup, NumVerify & PhoneInfoga)
+
+| Migrating From | Core Pain Point Solved | Guide |
+| :--- | :--- | :--- |
+| **Twilio Lookup v1 / v2** | Save **56%** (`$0.0035` vs. `$0.008/lookup` Line Type Intelligence) + 1,000-number sync batch + VoIP risk & TCPA in 1 call | [`docs/migrations/from-twilio-lookup.md`](./docs/migrations/from-twilio-lookup.md) |
+| **Google `libphonenumber`** | Fix `FIXED_LINE_OR_MOBILE` blind spot & `51.22%` ported North American numbers with a hybrid client + Live NPAC LRN pattern | [`docs/migrations/from-libphonenumber.md`](./docs/migrations/from-libphonenumber.md) |
+| **FreeCarrierLookup & NumVerify** | Replace manual web caps & expiring monthly quotas with `$10` never-expiring pay-as-you-go + CLI / Sheets / Excel / API | [`docs/migrations/from-freecarrierlookup-and-numverify.md`](./docs/migrations/from-freecarrierlookup-and-numverify.md) |
+| **PhoneInfoga (Archived)** | Maintained, compliant telecom metadata only (live NPAC LRN carrier, cell/landline, VoIP risk — zero people search or scraping) | [PhoneInfoga Alternative (2027)](https://bulkphonevalidator.com/blog/phoneinfoga-alternative) |
 
 ## Migrating from Unmaintained Phone Lookup CLIs (Compliant Telecom Metadata Only)
 
