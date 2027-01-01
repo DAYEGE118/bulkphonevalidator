@@ -1,5 +1,7 @@
 # bulkphonevalidator-mcp (`v1.2.0`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-dayege118-bulkphonevalidator-40dbb607/badge.svg)](https://www.tensorblock.co/mcp/servers/github-dayege118-bulkphonevalidator-40dbb607)
+
 Official zero-dependency **Model Context Protocol (MCP `2025-06-18`)** server for **[BulkPhoneValidator](https://bulkphonevalidator.com/)** — real-time E.164 phone validation, 364,000+ NANPA/CNAC prefixes, 3,066 carrier OCNs, Direct Live NPAC LRN carrier porting (`live_npac_lrn`), `0–100` disposable VoIP / TextNow risk scoring, and 1,000-number synchronous batch scrubbing.
 
 - **Website & Free 50-Row Validator:** https://bulkphonevalidator.com/
