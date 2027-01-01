@@ -1,8 +1,11 @@
 # BulkPhoneValidator Official SDK, Terminal CSV CLI & MCP Server (`v1.2.0`)
 
+[![BulkPhoneValidator Status](https://dayege118.github.io/bulkphonevalidator-status/badge.svg)](https://dayege118.github.io/bulkphonevalidator-status/)
+
 Official zero-dependency **1-Line Terminal CSV Scrubber CLI** (`npx -y bulkphonevalidator clean`), **Node.js SDK** (`bulkphonevalidator@1.2.0`), **Python SDK**, and **Model Context Protocol (`2025-06-18`) Server** (`bulkphonevalidator-mcp@1.2.0` + zero-install Streamable HTTP Remote MCP) for [BulkPhoneValidator](https://bulkphonevalidator.com/) — real-time E.164 phone validation, carrier OCN identification, cell vs. landline checks, Direct Live NPAC LRN porting (`live_npac_lrn`), disposable VoIP / TextNow risk scoring (0–100), and 250,000-row async CSV scrubbing.
 
 - **Website & Free Browser Validator:** https://bulkphonevalidator.com/
+- **Live Status Page & 90-Day Uptime Monitor:** https://dayege118.github.io/bulkphonevalidator-status/ ([JSON Feed](https://dayege118.github.io/bulkphonevalidator-status/status.json) · [Report Carrier / VoIP Misclassification](https://github.com/DAYEGE118/bulkphonevalidator/issues/new?template=carrier-misclassification.yml))
 - **Open 500-Number North America Benchmark (`libphonenumber` vs. Live NPAC LRN):** [`benchmarks/na-500-lrn-vs-libphonenumber`](./benchmarks/na-500-lrn-vs-libphonenumber) (`51.22%` ported/pooled · `25.61%` line-type flips · `62.4 ms` p50 · redacted CSV + `$0` offline verifier · [Full Analysis](https://bulkphonevalidator.com/blog/libphonenumber-vs-live-lrn-benchmark))
 - **Migrating from Unmaintained Phone Lookup / OSINT CLIs (Compliant Telecom Metadata Only):** https://bulkphonevalidator.com/blog/phoneinfoga-alternative (live NPAC LRN carrier, cell/landline & VoIP risk via browser, `npx`, `pip`, or REST API — zero people search or social scraping)
 - **1-Line Terminal CSV Scrubber CLI (`SLSA Provenance v1`):** `npx -y bulkphonevalidator clean leads.csv -o clean.csv --drop-voip --mobiles-only` ([CLI Guide](./docs/integrations/cli.md))
@@ -187,6 +190,14 @@ clean_mobiles = client.clean_dataframe(df, column="phone", mobiles_only=True, dr
 Full Python & Pandas reference: [`docs/integrations/python.md`](./docs/integrations/python.md).
 
 ---
+
+## Looking for 2 Zapier Early Testers (1,000 Free Live LRN Credits)
+
+Our official **Zapier integration (`v1.0.2`, App #254422)** passed all 45 Zapier technical checks and just needs **2 more real builders running a live Zap** (e.g., filtering out landlines & TextNow burners before Twilio / GoHighLevel / HubSpot 10DLC SMS) to unlock public Zapier directory listing:
+
+1. Connect the public invite: https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
+2. Follow the 3-step playbook (starts with **100 free live checks**, no credit card): https://bulkphonevalidator.com/integrations/zapier
+3. Run a test Zap and email `support@bulkphonevalidator.com` (or reply in [GitHub Discussions](https://github.com/DAYEGE118/bulkphonevalidator/discussions)) with your test account email — we will add **1,000 free never-expiring live LRN credits** to your account as a thank-you.
 
 ## Official Zapier, Google Sheets, n8n, Make, HubSpot, Clay & GoHighLevel Integrations
 

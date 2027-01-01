@@ -1,0 +1,43 @@
+name: Carrier / Line-Type / VoIP Misclassification Report
+description: Report a carrier name, ported line-type flip, or VoIP risk discrepancy (redacted prefix only)
+title: "[Accuracy] "
+labels: ["accuracy-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us keep our North American NPAC LRN and global carrier routing sharp.
+        **Privacy Rule:** Please redact the subscriber digits (e.g. `+1-415-858-XXXX` or `NPA-NXX`) and never include personal names, customer emails, or API keys. If a specific full number must be verified privately, email `support@bulkphonevalidator.com`.
+  - type: input
+    id: prefix
+    attributes:
+      label: Country & Redacted Number Prefix
+      placeholder: "e.g., US +1-415-858-XXXX (or area code + exchange)"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed API / Web Output
+      placeholder: "e.g., line_type: mobile, carrier: AT&T Mobility, ported: false, risk_score: 5"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Carrier / Line Type & Context
+      placeholder: "e.g., Recently ported to T-Mobile or VoIP app; SMS returned carrier error 30006"
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Where did you run the lookup?
+      options:
+        - REST API (/v1/lookups or /v1/lookups/batch)
+        - Web Validator (bulkphonevalidator.com)
+        - CLI / Node SDK / Python SDK
+        - Remote MCP / AI Agent
+        - Zapier / n8n / Google Sheets / Excel / Chrome
+    validations:
+      required: true
