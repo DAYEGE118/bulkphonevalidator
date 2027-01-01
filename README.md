@@ -4,6 +4,7 @@ Official zero-dependency **1-Line Terminal CSV Scrubber CLI** (`npx -y bulkphone
 
 - **Website & Free Browser Validator:** https://bulkphonevalidator.com/
 - **Open 500-Number North America Benchmark (`libphonenumber` vs. Live NPAC LRN):** [`benchmarks/na-500-lrn-vs-libphonenumber`](./benchmarks/na-500-lrn-vs-libphonenumber) (`51.22%` ported/pooled · `25.61%` line-type flips · `62.4 ms` p50 · redacted CSV + `$0` offline verifier · [Full Analysis](https://bulkphonevalidator.com/blog/libphonenumber-vs-live-lrn-benchmark))
+- **Migrating from Unmaintained Phone Lookup / OSINT CLIs (Compliant Telecom Metadata Only):** https://bulkphonevalidator.com/blog/phoneinfoga-alternative (live NPAC LRN carrier, cell/landline & VoIP risk via browser, `npx`, `pip`, or REST API — zero people search or social scraping)
 - **1-Line Terminal CSV Scrubber CLI (`SLSA Provenance v1`):** `npx -y bulkphonevalidator clean leads.csv -o clean.csv --drop-voip --mobiles-only` ([CLI Guide](./docs/integrations/cli.md))
 - **Python SDK, Pandas DataFrame Scrubber & CLI (`v1.2.0`):** `pip install bulkphonevalidator` ([Python & Pandas Guide](./docs/integrations/python.md) · [`packages/python-sdk`](./packages/python-sdk))
 - **Chrome Extension (MV3 Right-Click & CRM Page Scrubber `v1.2.0`):** Highlight/right-click lookup + active-tab batch scanner + 30-day `$0` local cache ([Chrome Extension Guide](./docs/integrations/chrome-extension.md) · [`packages/chrome-extension`](./packages/chrome-extension))
@@ -191,6 +192,33 @@ Full Python & Pandas reference: [`docs/integrations/python.md`](./docs/integrati
 - **HubSpot Operations Hub Custom Code & Zapier Guide:** https://bulkphonevalidator.com/integrations/hubspot ([`docs/integrations/hubspot.md`](./docs/integrations/hubspot.md))
 - **Clay.com `0-Credit` HTTP API Column Guide:** https://bulkphonevalidator.com/integrations/clay ([`docs/integrations/clay.md`](./docs/integrations/clay.md))
 - **ChatGPT Custom GPT Action & OpenAI Responses API Guide:** https://bulkphonevalidator.com/integrations/chatgpt ([`docs/integrations/chatgpt.md`](./docs/integrations/chatgpt.md))
+
+## Migrating from Unmaintained Phone Lookup CLIs (Compliant Telecom Metadata Only)
+
+Looking for a maintained **PhoneInfoga alternative** for automated phone number intelligence, carrier lookup, or VoIP risk triage? `BulkPhoneValidator` is built strictly for **lawful telecom routing & numbering metadata** — **no Google Dorks, no social-profile scraping, no owner names, addresses, or people-search background checks**.
+
+| Capability | Unmaintained Static Phone CLIs | BulkPhoneValidator (`v1.2.0` CLI / SDK / API) |
+| :--- | :--- | :--- |
+| Maintenance & SLA | Archived / unmaintained | Actively maintained US-East API (`api.bulkphonevalidator.com`) + `npx` / `pip` / MCP |
+| North America Ported Numbers | Static prefix guess only (misses `51.22%` ported/pooled numbers in our 500-number benchmark) | **Direct Live NPAC LRN (`live_npac_lrn`)** resolves current serving carrier & line type |
+| Disposable VoIP / TextNow Triage | Manual heuristics | **0–100 VoIP Risk Score** + carrier OCN & wholesale VoIP flags |
+| Bulk CSV & Automation | Single-number terminal runs | 1-line `npx` / `pip` CSV scrubber + 30-day `$0` local cache + Zapier / n8n / Sheets / Excel / MCP |
+| Privacy & Compliance Boundary | Mixed web/dork scrapers | **100% telecom metadata only** — safe for B2B 10DLC SMS, CRM hygiene, and fraud pipelines |
+
+Drop-in single-number & bulk migration examples:
+
+```bash
+# 1. Single-number live LRN, carrier & VoIP lookup (REST API)
+curl -s -X POST https://api.bulkphonevalidator.com/v1/lookups \
+  -H "Authorization: Bearer $BPV_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"phone":"+14703002190","default_country":"US"}'
+
+# 2. Bulk CSV scrubbing from the terminal (zero install, 30-day local $0 cache)
+npx -y bulkphonevalidator clean leads.csv -o clean.csv --drop-voip --mobiles-only
+```
+
+Full side-by-side comparison, compliance notes, and Python/Node migration guide: **[PhoneInfoga Alternative (2027): Compliant Online, CLI & API](https://bulkphonevalidator.com/blog/phoneinfoga-alternative)**.
 
 ## Why BulkPhoneValidator?
 
