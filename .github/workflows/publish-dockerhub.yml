@@ -1,0 +1,80 @@
+name: Publish CLI Container to Docker Hub
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'packages/node-sdk/**'
+      - '.github/workflows/publish-dockerhub.yml'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build-and-publish-dockerhub:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve CLI version
+        id: meta
+        run: |
+          PKG_VER=$(node --input-type=commonjs -p "require('./packages/node-sdk/package.json').version")
+          echo "version=${PKG_VER}" >> "$GITHUB_OUTPUT"
+          echo "image=bulkphonevalidator/bulkphonevalidator" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build & local smoke-test Alpine CLI image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          provenance: false
+          sbom: false
+          tags: |
+            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.version }}
+            ${{ steps.meta.outputs.image }}:latest
+
+      - name: Verify CLI --version and --help inside container
+        run: |
+          IMAGE="${{ steps.meta.outputs.image }}"
+          VER="${{ steps.meta.outputs.version }}"
+          docker run --rm "${IMAGE}:${VER}" --version
+          docker run --rm "${IMAGE}:${VER}" --help | grep -q "BulkPhoneValidator Official CLI"
+
+      - name: Push multi-tag Alpine CLI image to Docker Hub
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          provenance: false
+          sbom: false
+          tags: |
+            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.version }}
+            ${{ steps.meta.outputs.image }}:latest
+
+      - name: Anonymous pull & run verification from Docker Hub
+        run: |
+          IMAGE="${{ steps.meta.outputs.image }}"
+          VER="${{ steps.meta.outputs.version }}"
+          docker logout || true
+          docker rmi -f "${IMAGE}:${VER}" "${IMAGE}:latest" || true
+          docker pull "${IMAGE}:${VER}"
+          docker pull "${IMAGE}:latest"
+          docker run --rm "${IMAGE}:${VER}" --version
+          docker run --rm "${IMAGE}:latest" --help | head -n 8
