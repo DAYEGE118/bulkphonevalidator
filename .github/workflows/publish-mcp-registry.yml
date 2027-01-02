@@ -42,12 +42,21 @@ jobs:
             npm publish --provenance --access public
           fi
 
-      - name: Publish server.json to Official MCP Registry via GitHub OIDC
+      - name: Publish server.json to Official MCP Registry via GitHub OIDC (if new version)
         run: |
           curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-publisher.tar.gz
           tar -xzf /tmp/mcp-publisher.tar.gz -C /tmp mcp-publisher
           chmod +x /tmp/mcp-publisher
           /tmp/mcp-publisher validate
-          /tmp/mcp-publisher wait-for-npm
-          /tmp/mcp-publisher login github-oidc
-          /tmp/mcp-publisher publish --skip-existing
+          SRV_VER=$(node --input-type=commonjs -p "require('./server.json').version")
+          SRV_ENC=$(node --input-type=commonjs -p "encodeURIComponent(require('./server.json').name)")
+          test -n "${SRV_VER}" && test -n "${SRV_ENC}"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://registry.modelcontextprotocol.io/v0/servers/${SRV_ENC}/versions/${SRV_VER}")
+          echo "Official MCP Registry HTTP status for ${SRV_ENC}@${SRV_VER}: ${STATUS}"
+          if [ "${STATUS}" = "200" ]; then
+            echo "Version ${SRV_VER} already published on Official MCP Registry, skipping publish."
+          else
+            /tmp/mcp-publisher wait-for-npm
+            /tmp/mcp-publisher login github-oidc
+            /tmp/mcp-publisher publish
+          fi
