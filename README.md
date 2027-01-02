@@ -15,6 +15,7 @@ Official zero-dependency **1-Line Terminal CSV Scrubber CLI** (`npx -y bulkphone
 - **Chrome Extension (MV3 Right-Click & CRM Page Scrubber `v1.2.0`):** Highlight/right-click lookup + active-tab batch scanner + 30-day `$0` local cache ([Chrome Extension Guide](./docs/integrations/chrome-extension.md) · [`packages/chrome-extension`](./packages/chrome-extension))
 - **Microsoft Excel Add-in (Shared Runtime Scrubber & 6 `=BPV.*` Formulas `v1.2.0`):** 320px worksheet scrubber + 45ms micro-batch coalescer + 30-day `$0` cache + 1-click `$0` formula freeze lock ([Live Manifest XML](https://api.bulkphonevalidator.com/excel-addin/manifest.xml) · [`packages/excel-addin`](./packages/excel-addin))
 - **9-Client MCP Setup Hub & Remote MCP (`2025-06-18`):** https://bulkphonevalidator.com/mcp-server (`https://api.bulkphonevalidator.com/mcp`)
+- **AI Agent Skill (`skills.sh` / OpenClaw / Claude Code / Cursor):** `npx skills add DAYEGE118/bulkphonevalidator` ([`skills/bulkphonevalidator/SKILL.md`](./skills/bulkphonevalidator/SKILL.md))
 - **Official MCP Registry (`active`) & Server Card:** `io.github.DAYEGE118/bulkphonevalidator` | https://api.bulkphonevalidator.com/.well-known/mcp.json
 - **API Reference & Instant `$0` Key Sandbox:** https://bulkphonevalidator.com/api-docs
 - **GoHighLevel 10DLC Webhook Guide:** https://bulkphonevalidator.com/integrations/gohighlevel ([Markdown Doc](./docs/integrations/gohighlevel.md))
