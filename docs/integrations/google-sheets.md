@@ -2,7 +2,7 @@
 
 > **Live Guide URL**: `https://bulkphonevalidator.com/integrations/google-sheets`
 > **Open-Source Add-on Package (`@OnlyCurrentDoc`)**: [`packages/google-sheets-addon/`](../../packages/google-sheets-addon) (`Code.gs` + `Sidebar.html` + `appsscript.json`)
-> **US-East Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **Verified E2E Receipts**: `reports/google-sheets-1000row-e2e-20261231.json` & `reports/stage35-gsheets-sidebar-addon-e2e-20261231.json`
+> **US Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **Verified E2E Receipts**: `reports/google-sheets-1000row-e2e-20261231.json` & `reports/stage35-gsheets-sidebar-addon-e2e-20261231.json`
 
 ## 1. Why Validate Phone Numbers Directly Inside Google Sheets?
 

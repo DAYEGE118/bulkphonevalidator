@@ -1,7 +1,7 @@
 # Clay.com Phone Validation: $0.0035 BYOK HTTP Waterfall & VoIP Filter Guide
 
 > **Live Guide URL**: `https://bulkphonevalidator.com/integrations/clay`
-> **US-East Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Receipt**: `reports/stage35-batch2-integrations-e2e-20261231.json`
+> **US Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Receipt**: `reports/stage35-batch2-integrations-e2e-20261231.json`
 
 ## 1. Direct `$0.0035` BYOK Enrichment in Clay (`0` Clay Credits)
 

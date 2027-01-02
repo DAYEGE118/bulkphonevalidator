@@ -1,7 +1,7 @@
 # ChatGPT Custom GPT Action & OpenAI Responses API Phone Validation Guide
 
 > **Live Guide URL**: `https://bulkphonevalidator.com/integrations/chatgpt`
-> **GPT-Optimized OpenAPI 3.1 Schema**: `https://api.bulkphonevalidator.com/openapi-gpt.json` (`x-openai-isConsequential: false` · `US-East v1.5.6`)
+> **GPT-Optimized OpenAPI 3.1 Schema**: `https://api.bulkphonevalidator.com/openapi-gpt.json` (`x-openai-isConsequential: false` · `US v1.5.6`)
 > **Verified E2E Receipt**: `reports/stage35-chatgpt-action-e2e-20261231.json`
 
 ## 1. Why Connect a Live Telecom Action to ChatGPT & OpenAI Agents?

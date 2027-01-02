@@ -791,7 +791,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
     $('saveKeyBtn').disabled = true;
-    setStatus('keyStatusMsg', 'Verifying API key with Ashburn gateway…');
+    setStatus('keyStatusMsg', 'Verifying API key with US gateway…');
     const res = await sendBg('verify_key', { apiKey: key });
     $('saveKeyBtn').disabled = false;
     if (!res.ok) {

@@ -2,7 +2,7 @@
  * @OnlyCurrentDoc
  *
  * BulkPhoneValidator Official Google Sheets Sidebar & =BPV_* Custom Formula Add-on (v1.2.0)
- * Gateway: https://api.bulkphonevalidator.com/v1 (US-East Ashburn · Direct Live NPAC LRN & Global Carrier Routing)
+ * Gateway: https://api.bulkphonevalidator.com/v1 (US · Direct Live NPAC LRN & Global Carrier Routing)
  * Docs:    https://bulkphonevalidator.com/integrations/google-sheets
  * License: MIT
  *

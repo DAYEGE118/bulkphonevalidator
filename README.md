@@ -27,7 +27,7 @@ Official zero-dependency **1-Line Terminal CSV Scrubber CLI** (`npx -y bulkphone
 - **Clay.com `0-Credit` HTTP API Column Guide:** https://bulkphonevalidator.com/integrations/clay ([Markdown Doc](./docs/integrations/clay.md))
 - **ChatGPT Custom GPT Action & OpenAI Responses API Guide:** https://bulkphonevalidator.com/integrations/chatgpt ([Markdown Doc](./docs/integrations/chatgpt.md))
 - **GPT-Optimized OpenAPI 3.1 Spec (`Always Allow`):** https://api.bulkphonevalidator.com/openapi-gpt.json
-- **US-East Agent Discovery & `/llms.txt`:** https://api.bulkphonevalidator.com/ | https://api.bulkphonevalidator.com/llms.txt
+- **US Agent Discovery & `/llms.txt`:** https://api.bulkphonevalidator.com/ | https://api.bulkphonevalidator.com/llms.txt
 - **OpenAPI 3.1 Spec:** https://api.bulkphonevalidator.com/openapi.json
 - **Official Zapier Integration (Instant Connect):** https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/
 - **Official n8n Node (`npmjs`):** https://www.npmjs.com/package/n8n-nodes-bulkphonevalidator
@@ -226,7 +226,7 @@ Looking for a maintained **PhoneInfoga alternative** for automated phone number 
 
 | Capability | Unmaintained Static Phone CLIs | BulkPhoneValidator (`v1.2.0` CLI / SDK / API) |
 | :--- | :--- | :--- |
-| Maintenance & SLA | Archived / unmaintained | Actively maintained US-East API (`api.bulkphonevalidator.com`) + `npx` / `pip` / MCP |
+| Maintenance & SLA | Archived / unmaintained | Actively maintained US API (`api.bulkphonevalidator.com`) + `npx` / `pip` / MCP |
 | North America Ported Numbers | Static prefix guess only (misses `51.22%` ported/pooled numbers in our 500-number benchmark) | **Direct Live NPAC LRN (`live_npac_lrn`)** resolves current serving carrier & line type |
 | Disposable VoIP / TextNow Triage | Manual heuristics | **0–100 VoIP Risk Score** + carrier OCN & wholesale VoIP flags |
 | Bulk CSV & Automation | Single-number terminal runs | 1-line `npx` / `pip` CSV scrubber + 30-day `$0` local cache + Zapier / n8n / Sheets / Excel / MCP |

@@ -616,7 +616,7 @@
       if (!settings.apiKey) throw new Error('Mint a $0 sandbox key above or paste your API key first.');
 
       btn.disabled = true;
-      btn.textContent = 'Scrubbing via US-East Gateway…';
+      btn.textContent = 'Scrubbing via US Gateway…';
 
       cachedSnapshot = await readActiveSheetSnapshot();
       if (!cachedSnapshot.headers.length || !cachedSnapshot.rows.length) {

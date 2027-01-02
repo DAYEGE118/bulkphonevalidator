@@ -2,7 +2,7 @@
 
 > **Live Guide URL**: `https://bulkphonevalidator.com/integrations/n8n`
 > **npm Package**: `n8n-nodes-bulkphonevalidator` (SLSA Provenance v1 · zero runtime dependencies · `usableAsTool: true`)
-> **US-East Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Receipt**: `reports/stage35-batch2-integrations-e2e-20261231.json`
+> **US Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Receipt**: `reports/stage35-batch2-integrations-e2e-20261231.json`
 
 ## 1. Why Validate Phone Numbers in n8n?
 

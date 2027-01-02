@@ -1,7 +1,7 @@
 # Terminal CSV Scrubber CLI Guide (`npx bulkphonevalidator clean`)
 
 > **NPM Package (`SLSA Provenance v1`)**: [`bulkphonevalidator@1.2.0`](https://www.npmjs.com/package/bulkphonevalidator) · **API Docs**: `https://bulkphonevalidator.com/api-docs`
-> **US-East Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`)
+> **US Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`)
 
 ## 1. Why Scrub Lead CSVs Directly From Your Terminal or CI/CD?
 

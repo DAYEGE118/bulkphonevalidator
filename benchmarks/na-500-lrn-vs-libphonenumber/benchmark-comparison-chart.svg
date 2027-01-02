@@ -19,7 +19,7 @@
   <text x="54" y="43" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#1e40af">EMPIRICAL BENCHMARK · N = 500 NORTH AMERICAN (+1) NUMBERS</text>
 
   <text x="40" y="84" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="28" font-weight="800" fill="#0f172a">libphonenumber-js vs. Static NANPA vs. Live NPAC LRN</text>
-  <text x="40" y="109" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" fill="#475569">Stratified across 20 US states &amp; 7 Canadian provinces · Measured Dec 31, 2026 (UTC) · US-East HTTPS p50 = 62.4 ms · Redacted Open CSV</text>
+  <text x="40" y="109" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" fill="#475569">Stratified across 20 US states &amp; 7 Canadian provinces · Measured Dec 31, 2026 (UTC) · US HTTPS p50 = 62.4 ms · Redacted Open CSV</text>
 
   <!-- KPI Row (y=128..224) -->
   <!-- KPI 1 -->

@@ -1,7 +1,7 @@
 # Make.com Phone Validation: Real-Time 10DLC Router & 1-Operation Batch Guide
 
 > **Live Guide URL**: `https://bulkphonevalidator.com/integrations/make`
-> **US-East Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Receipt**: `reports/stage35-batch2-integrations-e2e-20261231.json`
+> **US Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Receipt**: `reports/stage35-batch2-integrations-e2e-20261231.json`
 
 ## 1. Why Validate Phone Numbers in Make.com?
 

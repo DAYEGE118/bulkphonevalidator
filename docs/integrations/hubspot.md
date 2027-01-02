@@ -1,7 +1,7 @@
 # HubSpot Phone Validation: Live LRN Carrier, E.164 & VoIP Hygiene Guide
 
 > **Live Guide URL**: `https://bulkphonevalidator.com/integrations/hubspot`
-> **US-East Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Receipt**: `reports/stage35-batch2-integrations-e2e-20261231.json`
+> **US Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Receipt**: `reports/stage35-batch2-integrations-e2e-20261231.json`
 
 ## 1. Two Verified Ways to Validate HubSpot CRM Contacts
 

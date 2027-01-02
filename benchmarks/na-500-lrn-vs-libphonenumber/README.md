@@ -24,7 +24,7 @@
 | **Vacant NANPA & Fake `555-01xx` Traps Rejected (`50`)** | **0 / 50** (`100%` false positive) | **50 / 50 (100%)** | **50 / 50 (100%)** |
 | **Messy CRM / Excel `1.41E+10` Repaired (`10`)** | **6 / 10** (failed all 4 Excel scientific rows) | **10 / 10 (100%)** | **10 / 10 (100%)** |
 | **Malformed & Premium `900` Rejected (`10`)** | 8 / 10 (marked `900` valid `PREMIUM_RATE`) | **10 / 10 (100%)** | **10 / 10 (100%)** |
-| **US-East HTTPS Latency (409 cold live LRN dips)** | `<1 ms` (offline regex) | Local table lookup | **62.4 ms p50** · **92.8 ms p95** · **167.8 ms p99** |
+| **US HTTPS Latency (409 cold live LRN dips)** | `<1 ms` (offline regex) | Local table lookup | **62.4 ms p50** · **92.8 ms p95** · **167.8 ms p99** |
 | **Warm 500-Number Sync Batch (`POST /v1/lookups/batch`)** | N/A | N/A | **1,022.3 ms** (`1.02 s` total, `HTTP 200`) |
 
 *\*Notes on edge cases observed in the raw data: (1) One newly activated California overlay NPA (`738`) failed `libphonenumber-js@1.11.18` syntax validation across all 3 layers (resulting in 409 fresh live LRN dips out of 410 geographic inputs). (2) One US VoIP exchange (`+1-346-964-XXXX`) returned an unmapped `fixed line or mobile` routing response on live dip. (3) Three numbers ported to minor wholesale VoIP CLECs have their retail CLEC carrier label normalized to `"Wholesale CLEC VoIP"` in the public CSV without altering any porting, line-type, risk-score, or SMS-action metric.*

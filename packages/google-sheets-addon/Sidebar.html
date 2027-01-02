@@ -475,7 +475,7 @@
       var val = document.getElementById('apiKeyInput').value.trim();
       if (!val) { showMsg('keyMsg', 'err', 'Paste your bpv_live_ or bpv_test_ API key first.'); return; }
       document.getElementById('saveKeyBtn').disabled = true;
-      showMsg('keyMsg', 'info', 'Verifying API key against US-East gateway...');
+      showMsg('keyMsg', 'info', 'Verifying API key against US gateway...');
       google.script.run
         .withSuccessHandler(function(acct) {
           document.getElementById('saveKeyBtn').disabled = false;
@@ -555,7 +555,7 @@
       document.getElementById('runBatchBtn').disabled = true;
       document.getElementById('resumeBtn').classList.add('hidden');
       document.getElementById('batchStats').classList.add('hidden');
-      showMsg('batchMsg', 'info', 'Validating batch via US-East NPAC LRN gateway...');
+      showMsg('batchMsg', 'info', 'Validating batch via US NPAC LRN gateway...');
       google.script.run
         .withSuccessHandler(function(res) {
           document.getElementById('runBatchBtn').disabled = false;

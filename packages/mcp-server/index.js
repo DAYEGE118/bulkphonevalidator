@@ -12,7 +12,7 @@ const DEFAULT_PROTOCOL = '2025-06-18';
 const DEFAULT_BASE_URL = 'https://api.bulkphonevalidator.com';
 
 const SERVER_INSTRUCTIONS = [
-  'BulkPhoneValidator Official MCP Server (US-East Ashburn gateway, protocol 2025-06-18).',
+  'BulkPhoneValidator Official MCP Server (US gateway, protocol 2025-06-18).',
   'Capabilities: real-time E.164 phone validation, 364,000 NANPA/CNAC prefixes, 3,066 carrier OCNs, Direct Live NPAC LRN carrier porting, Direct Global Carrier routing, 0-100 disposable VoIP/TextNow burner risk scoring, and US state mini-TCPA quiet hours.',
   'Authentication: If BPV_API_KEY is not configured, ask the user for their permanent work email and call `provision_sandbox_key` first — it mints a $0 `bpv_test_` key (1 req/s sustained, burst 5) and activates it automatically in this MCP session.',
   'Billing safety: Only HTTP 200 OK live lookups count ($0.0035/lookup, 100 free live checks on signup at https://bulkphonevalidator.com/account?tab=signup). 4xx/5xx errors, blank inputs, and 24-hour Idempotency-Key retries are never billed.'
@@ -244,7 +244,7 @@ const TOOLS = [
     name: 'validate_phone',
     title: 'Validate Single Phone Number',
     description:
-      'Validate a single phone number via BulkPhoneValidator US-East API (Clean E.164 format, mobile/landline/voip line_type, normalized carrier across 3,066 OCNs, live NPAC LRN porting, 0-100 disposable VoIP risk_score, clean city locality, and US state TCPA quiet hours). Only 200 OK live responses count; 4xx/5xx errors and 24h Idempotency-Key retries cost $0.',
+      'Validate a single phone number via BulkPhoneValidator US API (Clean E.164 format, mobile/landline/voip line_type, normalized carrier across 3,066 OCNs, live NPAC LRN porting, 0-100 disposable VoIP risk_score, clean city locality, and US state TCPA quiet hours). Only 200 OK live responses count; 4xx/5xx errors and 24h Idempotency-Key retries cost $0.',
     annotations: {
       title: 'Validate Single Phone Number',
       readOnlyHint: true,

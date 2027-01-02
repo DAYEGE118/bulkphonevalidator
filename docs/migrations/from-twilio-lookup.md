@@ -17,7 +17,7 @@ Twilio Lookup v2 bills modular add-on packages per lookup (Line Type Intelligenc
 | **List Price per Lookup** | `$0.0080` (`$8.00` / 1,000) | **`$0.0035`** (`$3.50` / 1,000; `$0.0033` at 250k+; `$0.0031` at 1M+) |
 | **100,000 Numbers Cleaned** | `$800.00` | **`$350.00`** (**Save `$450.00`**) |
 | **Minimum Deposit / Expiry** | Account billing + modular packages | **`$10` prepaid wallet, never expires**, no monthly fee |
-| **Live North America Porting (NPAC LRN)** | Included in Line Type Intelligence | **Included** (`live_npac_lrn`, `62.4 ms` p50 US-East) |
+| **Live North America Porting (NPAC LRN)** | Included in Line Type Intelligence | **Included** (`live_npac_lrn`, `62.4 ms` p50 US) |
 | **Disposable VoIP / TextNow Risk Score (0–100)** | Separate SMS Pumping / Fraud add-ons | **Included** (`is_disposable_voip`, `risk_score`, `carrier`) |
 | **Sync Batch Endpoint** | Single-number REST per request | **Up to `1,000` numbers per `POST /v1/lookups/batch`** (`1.02 s` for 500 numbers) |
 | **Async Bulk CSV Engine** | Build your own queue | **Up to `250,000` rows per job** (`POST /v1/batches`) |

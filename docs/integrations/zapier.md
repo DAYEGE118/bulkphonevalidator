@@ -2,7 +2,7 @@
 
 > **Live Guide URL**: `https://bulkphonevalidator.com/integrations/zapier`
 > **Official Zapier Invite Link (`App #254422` · `v1.0.2`)**: `https://zapier.com/developer/public-invite/254422/2cac0ac17377cc4b872031faeb48e1aa/`
-> **US-East Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Receipt**: `reports/zapier-app-254422-e2e-20261231.json`
+> **US Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Receipt**: `reports/zapier-app-254422-e2e-20261231.json`
 
 ## 1. Why Gate Zapier Lead Pipelines Before `Send SMS` or CRM Sync?
 

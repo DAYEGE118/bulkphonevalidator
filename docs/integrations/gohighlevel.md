@@ -1,7 +1,7 @@
 # GoHighLevel Phone Validation & 10DLC Landline Filter Guide
 
 > **Live Guide URL**: `https://bulkphonevalidator.com/integrations/gohighlevel`
-> **US-East Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Verification Receipt**: `reports/ghl-custom-webhook-e2e-20261231.json`
+> **US Gateway Version**: `v1.5.6` (`https://api.bulkphonevalidator.com`) · **E2E Verification Receipt**: `reports/ghl-custom-webhook-e2e-20261231.json`
 
 ## 1. Why GoHighLevel & LC Phone Agencies Validate Phone Numbers Before `Send SMS`
 

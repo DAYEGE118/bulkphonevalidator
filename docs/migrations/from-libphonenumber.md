@@ -9,7 +9,7 @@ Google's [`libphonenumber`](https://github.com/google/libphonenumber) (and ports
 
 ## 1. Auditable Proof: Our 500-Number North American Benchmark
 
-We benchmarked `libphonenumber-js/max` (`v1.11.18`), a static NANPA/CNAC original-block table, and our live US-East NPAC LRN engine (`live_npac_lrn`) across **500 stratified US & Canadian numbers**. The complete redacted dataset and `$0` offline verifier are open-sourced in [`benchmarks/na-500-lrn-vs-libphonenumber`](../../benchmarks/na-500-lrn-vs-libphonenumber):
+We benchmarked `libphonenumber-js/max` (`v1.11.18`), a static NANPA/CNAC original-block table, and our live US NPAC LRN engine (`live_npac_lrn`) across **500 stratified US & Canadian numbers**. The complete redacted dataset and `$0` offline verifier are open-sourced in [`benchmarks/na-500-lrn-vs-libphonenumber`](../../benchmarks/na-500-lrn-vs-libphonenumber):
 
 | Metric (410 Geographic `+1` + 90 Edge Cases) | `libphonenumber-js/max` | Static NANPA Block | Live NPAC LRN (`BulkPhoneValidator`) |
 | :--- | :---: | :---: | :---: |
@@ -20,7 +20,7 @@ We benchmarked `libphonenumber-js/max` (`v1.11.18`), a static NANPA/CNAC origina
 | **Disposable VoIP / Burner Numbers Flagged** | **`0`** | Static blocks only | **`120` disposable (`134` total VoIP)** |
 | **Vacant NANPA & Fake `555-01xx` Traps Rejected** | **`0 / 50` (`100%` false positive)** | **`50 / 50` (`100%`)** | **`50 / 50` (`100%`)** |
 | **Excel `1.41E+10` Scientific Strings Repaired** | `6 / 10` | **`10 / 10` (`100%`)** | **`10 / 10` (`100%`)** |
-| **US-East HTTPS Latency** | `<1 ms` (offline) | Local table | **`62.4 ms` p50** (`1.02 s` for 500-number sync batch) |
+| **US HTTPS Latency** | `<1 ms` (offline) | Local table | **`62.4 ms` p50** (`1.02 s` for 500-number sync batch) |
 
 ### Canonical Real-World Example (`+14158586273`)
 
